@@ -1,0 +1,1 @@
+import"./theme.BD3XKD-Z.js";import{Or as e,i as t}from"./sales.7dp576f0.js";import{n,t as r}from"./dashboard.BwsnIeHP.js";/* empty css             */t();function i(t){let i=document.createElement(`xh-report-viewer`);return i.expressionEngine=e(),i.dataProvider=async()=>({kind:`rows`,rows:r}),i.schema=n,t.append(i),()=>t.replaceChildren()}export{i as mount};
