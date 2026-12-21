@@ -1,5 +1,11 @@
 # @xihan-report/runtime
 
+## 1.2.2
+
+### Patch Changes
+
+- @xihan-report/core@1.2.2
+
 ## 1.2.1
 
 ### Patch Changes
