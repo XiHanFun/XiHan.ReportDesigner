@@ -1,1 +1,0 @@
-import"./theme.ClkuRDBS.js";import{i as e,kr as t}from"./sales.CZmp_THQ.js";import{n,t as r}from"./dashboard.CMgmZGmx.js";/* empty css             */e();function i(e){let i=document.createElement(`xh-report-viewer`);return i.expressionEngine=t(),i.dataProvider=async()=>({kind:`rows`,rows:r}),i.schema=n,e.append(i),()=>e.replaceChildren()}export{i as mount};
