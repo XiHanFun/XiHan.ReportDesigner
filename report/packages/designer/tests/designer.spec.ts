@@ -1489,8 +1489,9 @@ describe('<xh-report-designer>：编辑', () => {
       await element.updateComplete
       await element.updateComplete
     }
-    // jsdom 不排版：给画布一个宽度，当作设计器显示着
+    // jsdom 不排版：给设计器一个尺寸、给画布一个宽度，当作设计器显示着
     const show = async (element: XhReportDesigner): Promise<XhReportDesigner> => {
+      Object.defineProperties(element, { clientWidth: { configurable: true, value: 1200 }, clientHeight: { configurable: true, value: 600 } })
       Object.defineProperty(element.querySelector('[data-part="canvas"]')!, 'clientWidth', { configurable: true, value: 800 })
       element.requestUpdate()
       await settle(element)
@@ -1565,7 +1566,8 @@ describe('<xh-report-designer>：编辑', () => {
       element.schema = board
       document.body.append(element)
       await element.updateComplete
-      // jsdom 不排版：给画布一个宽度，当作设计器显示着
+      // jsdom 不排版：给设计器一个尺寸、给画布一个宽度，当作设计器显示着
+      Object.defineProperties(element, { clientWidth: { configurable: true, value: 1200 }, clientHeight: { configurable: true, value: 600 } })
       Object.defineProperty(element.querySelector('[data-part="canvas"]')!, 'clientWidth', { configurable: true, value: 800 })
       element.requestUpdate()
       await element.updateComplete
