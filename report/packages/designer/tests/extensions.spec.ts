@@ -10,6 +10,7 @@ import type { ReportDesignerContext, ReportDesignerExtension, ReportDesignerImpo
 import { formatJsonPath } from '@xihan-ui/core/json'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createReportDesignerModel, defineReportDesigner, REPORT_DESIGNER_EXTENSION, REPORT_IMPORT_TEMPLATE_COMMAND } from '../src'
+import { isDisabled } from './helpers'
 
 const board: ReportDocument = {
   schemaVersion: 1,
@@ -291,7 +292,7 @@ describe('<xh-report-designer>：导入模板', () => {
     designer.readonly = true
     await designer.updateComplete
     expect([designer.canImportTemplate, designer.importTemplate()]).toEqual([false, false])
-    expect(designer.querySelector<HTMLButtonElement>(`[data-region="toolbar"] button[value="${REPORT_IMPORT_TEMPLATE_COMMAND}"]`)!.disabled).toBe(true)
+    expect(isDisabled(designer.querySelector<HTMLButtonElement>(`[data-region="toolbar"] button[value="${REPORT_IMPORT_TEMPLATE_COMMAND}"]`)!)).toBe(true)
     designer.readonly = false
     designer.mode = 'preview'
     await designer.updateComplete

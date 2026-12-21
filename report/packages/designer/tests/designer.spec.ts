@@ -20,7 +20,7 @@ import { EyeIcon, MapIcon, PanelLeftIcon } from '@xihan-ui/icons'
 import { setXhConfig } from '@xihan-ui/web-components'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createReportDesignerModel, defineReportDesigner, REPORT_CARD_TYPE_ICONS, REPORT_DESIGNER_HELP_URL, REPORT_DESIGNER_PANELS, REPORT_MENU_LAYOUT } from '../src'
-import { hidePanel, panelTool } from './helpers'
+import { hidePanel, isDisabled, panelTool } from './helpers'
 
 function metric(id: string, x: number): DashboardView['cards'][number] {
   return {
@@ -865,10 +865,10 @@ describe('<xh-report-designer>：编辑', () => {
     const designer = await mount()
     const button = (command: string): HTMLButtonElement => designer.querySelector(`[data-region="toolbar"] button[value="${command}"]`)!
     expect([...designer.querySelectorAll('[data-region="toolbar"] button[value]')].map(item => item.textContent)).toEqual(['Undo', 'Redo', 'Cut', 'Copy', 'Paste', 'Duplicate', 'Delete', 'Hand tool', 'Zoom out', 'Zoom in', 'Zoom to fit', 'Actual size', 'Design', 'Preview', 'Panels'])
-    expect([button('undo').disabled, button('delete').disabled]).toEqual([true, true])
+    expect([isDisabled(button('undo')), isDisabled(button('delete'))]).toEqual([true, true])
     designer.select({ cards: ['a'] })
     await designer.updateComplete
-    expect(button('delete').disabled).toBe(false)
+    expect(isDisabled(button('delete'))).toBe(false)
     button('delete').click()
     await designer.updateComplete
     expect(cards(designer).map(item => item.id)).toEqual(['pie', 'b'])
@@ -882,7 +882,7 @@ describe('<xh-report-designer>：编辑', () => {
     designer.readonly = true
     designer.select({ cards: ['a'] })
     await designer.updateComplete
-    expect([button('delete').disabled, button('copy').disabled, button('preview').disabled]).toEqual([true, false, false])
+    expect([isDisabled(button('delete')), isDisabled(button('copy')), isDisabled(button('preview'))]).toEqual([true, false, false])
   })
 
   it('工具栏末组只留面板；设置与帮助只在常开的菜单栏里，设置里写了 toolbar.menubar 也不起作用：设置打开设置对话框，帮助在新窗口打开文档站的设计器一页', async () => {
@@ -1015,7 +1015,7 @@ describe('<xh-report-designer>：编辑', () => {
     const frame = designer.querySelector('xh-designer-frame')!
     await frame.updateComplete
     const button = designer.querySelector<HTMLButtonElement>('[data-region="toolbar"] button[value="panels"]')!
-    expect(button.disabled).toBe(false)
+    expect(isDisabled(button)).toBe(false)
     button.click()
     await designer.updateComplete
     type MenuHost = HTMLElement & { open?: boolean, anchor?: HTMLElement | null, collection?: readonly { value: string }[], checkboxValue?: readonly string[] }
@@ -1138,10 +1138,10 @@ describe('<xh-report-designer>：编辑', () => {
     expect(designer.schema).toEqual(board)
     expect([history.snapshot!.position, history.snapshot!.entries.map(entry => entry.state)]).toEqual([snapshot.origin, ['undone', 'undone']])
     const clear = (): HTMLButtonElement => panelTool(designer, 'history', 'panel-actions')!.querySelector<HTMLButtonElement>('button[value="clear-history"]')!
-    expect(clear().disabled).toBe(false)
+    expect(isDisabled(clear())).toBe(false)
     designer.readonly = true
     await designer.updateComplete
-    expect([clear().disabled, history.readonly]).toEqual([true, true])
+    expect([isDisabled(clear()), history.readonly]).toEqual([true, true])
   })
 
   it('撤销历史的每一步带说明，读的时候按此刻的语言取；history-change 带上与 historyState 相同的快照，撤销、重做的按钮名字写上那一步', async () => {
@@ -1214,7 +1214,7 @@ describe('<xh-report-designer>：编辑', () => {
     const clear = (): HTMLButtonElement => designer.querySelector<HTMLButtonElement>('[data-region="toolbar"] button[value="clear-history"]')!
     const dialog = (): HTMLElement | null => document.querySelector<HTMLElement>('[data-scope="dialog"][data-part="content"][role="alertdialog"]')
     const footer = (text: string): HTMLButtonElement => [...dialog()!.querySelectorAll<HTMLButtonElement>('[data-part="footer"] button')].find(button => button.textContent === text)!
-    expect(clear().disabled).toBe(false)
+    expect(isDisabled(clear())).toBe(false)
     clear().click()
     await new Promise(resolve => setTimeout(resolve, 0))
     expect(dialog()!.textContent).toContain('Clear history?')
@@ -1232,7 +1232,7 @@ describe('<xh-report-designer>：编辑', () => {
     designer.deleteSelection()
     designer.readonly = true
     await designer.updateComplete
-    expect(clear().disabled).toBe(true)
+    expect(isDisabled(clear())).toBe(true)
   })
 
   it('选中卡片时选中框上方浮出选中工具条：排列取命令落点 selection:card / selection:multiple，宿主经 commandLayout 改、写空就不放，扩展命令写上落点追加成一组；只读与预览态不放', async () => {
@@ -1388,10 +1388,10 @@ describe('<xh-report-designer>：编辑', () => {
     expect([button('datasets', 'import-dataset'), button('datasets', 'import-fields'), button('parameters', 'import-parameters') !== null]).toEqual([null, null, true])
     designer.datasetEditing = 'full'
     await designer.updateComplete
-    expect([button('datasets', 'import-dataset')!.disabled, button('datasets', 'import-fields')!.disabled]).toEqual([false, true])
+    expect([isDisabled(button('datasets', 'import-dataset')!), isDisabled(button('datasets', 'import-fields')!)]).toEqual([false, true])
     designer.select({ data: { kind: 'field', dataset: 'sales', name: 'amount' } })
     await designer.updateComplete
-    expect([designer.canImportData('fields'), button('datasets', 'import-fields')!.disabled]).toEqual([true, false])
+    expect([designer.canImportData('fields'), isDisabled(button('datasets', 'import-fields')!)]).toEqual([true, false])
     designer.readonly = true
     await designer.updateComplete
     expect([button('datasets', 'import-dataset'), button('parameters', 'import-parameters'), designer.openDataImport('parameters')]).toEqual([null, null, false])
@@ -1874,7 +1874,7 @@ describe('<xh-report-designer>：缩放', () => {
     expect(designer.schema).toEqual(board)
     designer.mode = 'preview'
     await designer.updateComplete
-    expect(['zoom-out', 'zoom-in', 'zoom-to-fit', 'zoom-to-actual'].map(command => toolbarButton(designer, command).disabled)).toEqual([true, true, true, true])
+    expect(['zoom-out', 'zoom-in', 'zoom-to-fit', 'zoom-to-actual'].map(command => isDisabled(toolbarButton(designer, command)))).toEqual([true, true, true, true])
   })
 
   it('拖动工具 pan-tool 与缩放同组、带手形图标：点它或按 H 切换外框的 canvasTool，按下态跟着外框的 canvas-tool-change 重画', async () => {

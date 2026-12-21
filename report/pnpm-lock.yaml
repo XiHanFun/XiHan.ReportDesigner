@@ -22,32 +22,32 @@ catalogs:
       specifier: ^4.1.12
       version: 4.1.12
     '@xihan-ui/core':
-      specifier: ^6.3.0
-      version: 6.3.0
+      specifier: ^6.3.1
+      version: 6.3.1
     '@xihan-ui/designer-kit':
-      specifier: ^6.3.0
-      version: 6.3.0
+      specifier: ^6.3.1
+      version: 6.3.1
     '@xihan-ui/designer-shell':
-      specifier: ^6.3.0
-      version: 6.3.0
+      specifier: ^6.3.1
+      version: 6.3.1
     '@xihan-ui/expression':
-      specifier: ^6.3.0
-      version: 6.3.0
+      specifier: ^6.3.1
+      version: 6.3.1
     '@xihan-ui/icons':
-      specifier: ^6.3.0
-      version: 6.3.0
+      specifier: ^6.3.1
+      version: 6.3.1
     '@xihan-ui/styles':
-      specifier: ^6.3.0
-      version: 6.3.0
+      specifier: ^6.3.1
+      version: 6.3.1
     '@xihan-ui/viz':
-      specifier: ^6.3.0
-      version: 6.3.0
+      specifier: ^6.3.1
+      version: 6.3.1
     '@xihan-ui/web-components':
-      specifier: ^6.3.0
-      version: 6.3.0
+      specifier: ^6.3.1
+      version: 6.3.1
     '@xihan-ui/xlsx':
-      specifier: ^6.3.0
-      version: 6.3.0
+      specifier: ^6.3.1
+      version: 6.3.1
     eslint:
       specifier: ^10.17.0
       version: 10.17.0
@@ -121,16 +121,16 @@ importers:
     devDependencies:
       '@xihan-ui/core':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/designer-kit':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/expression':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/viz':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
 
   packages/designer:
     dependencies:
@@ -143,22 +143,22 @@ importers:
     devDependencies:
       '@xihan-ui/core':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/designer-kit':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/designer-shell':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/icons':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/styles':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/web-components':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       jsdom:
         specifier: 'catalog:'
         version: 27.4.0
@@ -171,25 +171,25 @@ importers:
     devDependencies:
       '@xihan-ui/core':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/designer-kit':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/designer-shell':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/expression':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/viz':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/web-components':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       '@xihan-ui/xlsx':
         specifier: 'catalog:'
-        version: 6.3.0
+        version: 6.3.1
       jsdom:
         specifier: 'catalog:'
         version: 27.4.0
@@ -1015,62 +1015,62 @@ packages:
   '@vue/shared@3.5.44':
     resolution: {integrity: sha512-H82XLH0DjmSOdbEwO15x3QTo1f5PWEtv237eLpYKc0mqLu+B8hnq16lFWmuBmNurkeiG3wr+oM1FhOll/YVFRg==}
 
-  '@xihan-ui/core@6.3.0':
-    resolution: {integrity: sha512-THxkJDi+JZbGWl7xF11cY5n/anpNtucfQ58hp0isc3IE+28sQECauf+WBd+QBVbn4j7g9QHKxbQIvON3Viynbg==}
+  '@xihan-ui/core@6.3.1':
+    resolution: {integrity: sha512-seoG4sglWl6N4XeheCH++gU7+aXRGmtIZYJa3pkAxNod4Sg5+86nW9ACVFcl2G7aXN4i/DEL5TRcMy4eZxmNpw==}
     engines: {node: '>=18'}
 
-  '@xihan-ui/designer-kit@6.3.0':
-    resolution: {integrity: sha512-bgZLMCQZkmjPdppJws+4tE6owyzhaUe3OPnVCjpS7JANHINx6ZLkO0OUPJXmgifxD0GjwMsDXUXlWWY65Ja5MA==}
+  '@xihan-ui/designer-kit@6.3.1':
+    resolution: {integrity: sha512-vbm/61vxUd/H9M/xVS4REf9DmOty1KIjdsWKcICMfjrAGV4mjvdk3lUPDyRaH6ak5LLxvLplQGCL7jYLHXsuEA==}
     engines: {node: '>=18'}
 
-  '@xihan-ui/designer-shell@6.3.0':
-    resolution: {integrity: sha512-ooJI8ffF+Tb1xv/zE7Pbzkt7plkd/dCY56poIDfJrsrPj1yjL4vLa6IqmZxxVM9QXGYNdTY2Jysoy6XHqziFQw==}
+  '@xihan-ui/designer-shell@6.3.1':
+    resolution: {integrity: sha512-XY6WU5r70oGXmXjHY9nTJhySwk6NZPymkK7GwtDyJt/2MUeyiY8/iwsTxY84WHXOmKuMYrBFy+xgQ7I9VStN4w==}
     engines: {node: '>=18'}
 
-  '@xihan-ui/expression@6.3.0':
-    resolution: {integrity: sha512-x88XiiaTAUd1NyJCEZiguok6jFN2l9EnBZzwdsffl6m8U9M6eJLnK4Pml5vpyQOlsbkBAU0JewbFfLJ1RuAjVQ==}
+  '@xihan-ui/expression@6.3.1':
+    resolution: {integrity: sha512-326q3VG3NAahQApWgFfS5QsjjKlDKDQmW3hZKGopUrq9Y3jbF/l2TI69CmhZodVf9ipzsG0jEYc3dU1tslNl8g==}
     engines: {node: '>=18'}
 
-  '@xihan-ui/headless@6.3.0':
-    resolution: {integrity: sha512-BB5D0ayINe9g+hMvCKZmVVXliFT8oy5Ec7Fh8oGb3oqKoNsIS4Qz+MazTJ76TKfhnY1uCnJe3vy+8l0yC/vqIA==}
+  '@xihan-ui/headless@6.3.1':
+    resolution: {integrity: sha512-k5TnPLv9Pr4l8hubZiFVG3ALovY5YU5TVz0dYkYUGtSYyrir4BUiswP+x2RZ4tnEV2zufWlv+qxfLr4CtihcwA==}
     engines: {node: '>=18'}
 
-  '@xihan-ui/icons@6.3.0':
-    resolution: {integrity: sha512-ll4JllbQejLG7NFCGdKf5/cXBV+2yztINUMeA2+IYxMpFm6ZEGd1iyozcPAX8X9afABMOQMpI1rUaJWDtXjieQ==}
+  '@xihan-ui/icons@6.3.1':
+    resolution: {integrity: sha512-EasT28/XUshvbDQ+Rul5OzGcWfLzo/TBiZ7cDtYNq9ZlMwyaHjrImEVwiVnM9Y1yRQHJdwwgP8OY3EeZelPkoQ==}
     engines: {node: '>=18'}
     hasBin: true
 
-  '@xihan-ui/motion@6.3.0':
-    resolution: {integrity: sha512-Pe1OGVIurDpJ1MK3nkB0cgw0VKCexQBjAJJ2gvIGxlCeaaxi4RzYV+tqshXv+kakfjZeCQ6Y08TeWZaYOOWrzA==}
+  '@xihan-ui/motion@6.3.1':
+    resolution: {integrity: sha512-rVDpy7fG1//DBpw9Zn2DU0wQOLySN6rvobO8pnYaW+cLsvsHfuZ6M106ZQz5OVg6isfM9cIU4shnM5Uq6c9JNg==}
     engines: {node: '>=18'}
 
-  '@xihan-ui/pointer@6.3.0':
-    resolution: {integrity: sha512-davgWBEed46vUes65BC3OZcy7seMaD3snDxVjW0MpgQwAcVlPFkuZjjvNNKmH0Z+Fpi+lHvcvrUjF8zT8HQdFA==}
+  '@xihan-ui/pointer@6.3.1':
+    resolution: {integrity: sha512-sWHob3lNAEWdeYYCr1+Qnmb5JAAs/jVlnfg50TTbBkf4E1TUEQtpp5oXJG7ct961VEq4Gz4b5gsUxb3u/lILmQ==}
     engines: {node: '>=18'}
 
-  '@xihan-ui/position@6.3.0':
-    resolution: {integrity: sha512-d4OPrKOQlEwC2sPSYuUfrkxa5kxmu2dgw/aQEJyOyQo/zFVDAi1G8s3hKqA32H7VJUeP134fnWNkTp/4mloHfA==}
+  '@xihan-ui/position@6.3.1':
+    resolution: {integrity: sha512-xFCCBUC5USg4fYvOZfDimMy8NeInEunqTS4SuWdupPUIsUoI7jdgAVzW9WsJTKwsfL1KsjFSrq6CcBSeqbPlqg==}
     engines: {node: '>=18'}
 
-  '@xihan-ui/styles@6.3.0':
-    resolution: {integrity: sha512-haV1QTZwmUJrBchCmO7xwuslP9K3giQJuswnDph898r1bUiLUT06vBABDWhzrS6X+4oXsZwNHrDBb8x8j+EkQw==}
+  '@xihan-ui/styles@6.3.1':
+    resolution: {integrity: sha512-M7pYrwBVWLjUJTG/j71owjQAIL1oZQhQ/cFdDXty1ce3pDTUchMphAK73Ngyv1zwCUjpYXSF+iICnGwTBp4RQg==}
     engines: {node: '>=18'}
 
-  '@xihan-ui/tokens@6.3.0':
-    resolution: {integrity: sha512-4vnJY5MxWyE6RaO1hw8gMxpp9wCTOZqHqaP69zdu/N5rABdjlPfCFBRaBo9R7ly7EohK0kpUNciIqHDFD/It3w==}
+  '@xihan-ui/tokens@6.3.1':
+    resolution: {integrity: sha512-V1pp9b9C8wkv//dvBGGzK7H7pYxy69ULREik2AM209MMMaKOTL+DWFkP2kOh6UEtWoUySkV1JQ9b7gTMx8hI0A==}
     engines: {node: '>=18'}
 
-  '@xihan-ui/viz@6.3.0':
-    resolution: {integrity: sha512-PS0O/MTQ8esv05zAgCRldv+qibqKwIHtGGClRhGsWAJYi83m+xPygzb7wSeukHDpBgE+NWF0GQjsDbAqBKj52w==}
+  '@xihan-ui/viz@6.3.1':
+    resolution: {integrity: sha512-XWIlxhFLvHYPUCgvnex0eeOW6nxJhgT38LPms33e9x9LKTC0LjV6piHQOhyAfjtgxjCFIf76TgZFG3jq1sw3qw==}
     engines: {node: '>=18'}
 
-  '@xihan-ui/web-components@6.3.0':
-    resolution: {integrity: sha512-TBf9CJvZBj5olt6SQCBUbBjkHFctiTvtV1yFefYsl7FSrqB9WiR8laAybvJuN1GpaGHGhNkBvnEOl3OehEJpag==}
+  '@xihan-ui/web-components@6.3.1':
+    resolution: {integrity: sha512-KxWFdYFZvWtpRkZ7YZZuDxpfIJRC7t/ClMQBJIhOxLdQmoD0lGsLg8IYbKeLVPGi7cu/0omHq24ksAZg69OH6w==}
     engines: {node: '>=18'}
     peerDependencies:
-      '@xihan-ui/backgrounds': ^6.3.0
-      '@xihan-ui/code-highlight': ^6.3.0
-      '@xihan-ui/sound': ^6.3.0
+      '@xihan-ui/backgrounds': ^6.3.1
+      '@xihan-ui/code-highlight': ^6.3.1
+      '@xihan-ui/sound': ^6.3.1
     peerDependenciesMeta:
       '@xihan-ui/backgrounds':
         optional: true
@@ -1079,8 +1079,8 @@ packages:
       '@xihan-ui/sound':
         optional: true
 
-  '@xihan-ui/xlsx@6.3.0':
-    resolution: {integrity: sha512-JbOLb9bcSmcR2RYSzGFxzlGH6Qxc2r8Ph9AxQj+oTU2oAGyJEvUuY+WAgO6XOXBOim5766v/5evAOuEjHEEGbQ==}
+  '@xihan-ui/xlsx@6.3.1':
+    resolution: {integrity: sha512-SGux480WReATecrmMYC4mAs3CM6C4vD626hGSFgAeJY6Khl/du493JYsYu7e+x1rTIaHxKycWjJOZ2a9gUZFPA==}
     engines: {node: '>=18'}
 
   '@yuku-codegen/binding-android-arm64@0.8.7':
@@ -3994,69 +3994,69 @@ snapshots:
 
   '@vue/shared@3.5.44': {}
 
-  '@xihan-ui/core@6.3.0':
+  '@xihan-ui/core@6.3.1':
     dependencies:
-      '@xihan-ui/motion': 6.3.0
+      '@xihan-ui/motion': 6.3.1
 
-  '@xihan-ui/designer-kit@6.3.0':
+  '@xihan-ui/designer-kit@6.3.1':
     dependencies:
-      '@xihan-ui/core': 6.3.0
-      '@xihan-ui/expression': 6.3.0
-      '@xihan-ui/pointer': 6.3.0
-      '@xihan-ui/viz': 6.3.0
+      '@xihan-ui/core': 6.3.1
+      '@xihan-ui/expression': 6.3.1
+      '@xihan-ui/pointer': 6.3.1
+      '@xihan-ui/viz': 6.3.1
 
-  '@xihan-ui/designer-shell@6.3.0':
+  '@xihan-ui/designer-shell@6.3.1':
     dependencies:
-      '@xihan-ui/core': 6.3.0
-      '@xihan-ui/designer-kit': 6.3.0
-      '@xihan-ui/pointer': 6.3.0
-      '@xihan-ui/tokens': 6.3.0
-      '@xihan-ui/viz': 6.3.0
-      '@xihan-ui/web-components': 6.3.0
+      '@xihan-ui/core': 6.3.1
+      '@xihan-ui/designer-kit': 6.3.1
+      '@xihan-ui/pointer': 6.3.1
+      '@xihan-ui/tokens': 6.3.1
+      '@xihan-ui/viz': 6.3.1
+      '@xihan-ui/web-components': 6.3.1
     transitivePeerDependencies:
       - '@xihan-ui/backgrounds'
       - '@xihan-ui/code-highlight'
       - '@xihan-ui/sound'
 
-  '@xihan-ui/expression@6.3.0': {}
+  '@xihan-ui/expression@6.3.1': {}
 
-  '@xihan-ui/headless@6.3.0':
+  '@xihan-ui/headless@6.3.1':
     dependencies:
-      '@xihan-ui/core': 6.3.0
-      '@xihan-ui/expression': 6.3.0
-      '@xihan-ui/motion': 6.3.0
-      '@xihan-ui/pointer': 6.3.0
-      '@xihan-ui/viz': 6.3.0
+      '@xihan-ui/core': 6.3.1
+      '@xihan-ui/expression': 6.3.1
+      '@xihan-ui/motion': 6.3.1
+      '@xihan-ui/pointer': 6.3.1
+      '@xihan-ui/viz': 6.3.1
 
-  '@xihan-ui/icons@6.3.0': {}
+  '@xihan-ui/icons@6.3.1': {}
 
-  '@xihan-ui/motion@6.3.0': {}
+  '@xihan-ui/motion@6.3.1': {}
 
-  '@xihan-ui/pointer@6.3.0': {}
+  '@xihan-ui/pointer@6.3.1': {}
 
-  '@xihan-ui/position@6.3.0':
+  '@xihan-ui/position@6.3.1':
     dependencies:
-      '@xihan-ui/core': 6.3.0
+      '@xihan-ui/core': 6.3.1
 
-  '@xihan-ui/styles@6.3.0':
+  '@xihan-ui/styles@6.3.1':
     dependencies:
-      '@xihan-ui/tokens': 6.3.0
+      '@xihan-ui/tokens': 6.3.1
 
-  '@xihan-ui/tokens@6.3.0':
+  '@xihan-ui/tokens@6.3.1':
     dependencies:
-      '@xihan-ui/core': 6.3.0
+      '@xihan-ui/core': 6.3.1
 
-  '@xihan-ui/viz@6.3.0': {}
+  '@xihan-ui/viz@6.3.1': {}
 
-  '@xihan-ui/web-components@6.3.0':
+  '@xihan-ui/web-components@6.3.1':
     dependencies:
-      '@xihan-ui/core': 6.3.0
-      '@xihan-ui/expression': 6.3.0
-      '@xihan-ui/headless': 6.3.0
-      '@xihan-ui/pointer': 6.3.0
-      '@xihan-ui/position': 6.3.0
+      '@xihan-ui/core': 6.3.1
+      '@xihan-ui/expression': 6.3.1
+      '@xihan-ui/headless': 6.3.1
+      '@xihan-ui/pointer': 6.3.1
+      '@xihan-ui/position': 6.3.1
 
-  '@xihan-ui/xlsx@6.3.0': {}
+  '@xihan-ui/xlsx@6.3.1': {}
 
   '@yuku-codegen/binding-android-arm64@0.8.7':
     optional: true
