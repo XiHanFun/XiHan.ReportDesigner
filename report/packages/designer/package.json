@@ -51,7 +51,8 @@
   "scripts": {
     "build": "tsdown",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "test:browser": "vitest run --config vitest.browser.config.ts"
   },
   "peerDependencies": {
     "@xihan-ui/core": "^6.3.0",
@@ -69,6 +70,7 @@
     "@xihan-ui/designer-kit": "catalog:",
     "@xihan-ui/designer-shell": "catalog:",
     "@xihan-ui/icons": "catalog:",
+    "@xihan-ui/styles": "catalog:",
     "@xihan-ui/web-components": "catalog:",
     "jsdom": "catalog:"
   }

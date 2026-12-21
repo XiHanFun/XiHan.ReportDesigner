@@ -29,7 +29,7 @@ import { cardTypeOf, describeReportStep, planAddCard, planAddFieldItem, resolveP
 import { DEFAULT_REPORT_DESIGNER_TRANSLATIONS, DEFAULT_REPORT_VIEWER_TRANSLATIONS, defaultFormatter, defineReportViewer } from '@xihan-report/runtime'
 import { createRenderContext } from '@xihan-report/runtime/design'
 import { getLocalTimeZone } from '@xihan-ui/core/date'
-import { detectKbdPlatform } from '@xihan-ui/core/hotkey'
+import { detectKbdPlatform, isTypingTarget } from '@xihan-ui/core/hotkey'
 import { clampZoom, commandForShortcut, createExtensionHost, createIdAllocator, DEFAULT_ZOOM_LIMITS, findImporter, importerAccept, selectInMarquee, snapshotHistory, wheelZoomFactor, zoomBy, zoomTo } from '@xihan-ui/designer-kit'
 import {
   applyToolbarCustomization,
@@ -122,7 +122,7 @@ export interface ReportDesignerEventMap {
   'history-change': CustomEvent<HistorySnapshot>
   /** 报表的校验问题变了。 */
   'issues-change': CustomEvent<{ issues: readonly ValidationIssue[] }>
-  /** 在画布上按了 Ctrl+S（macOS 上 ⌘S），或点了「文件」菜单的「保存」（命令 save）；保存由宿主做，存好后调 markSaved()。 */
+  /** 在设计器里按了 Ctrl+S（macOS 上 ⌘S），或点了「文件」菜单的「保存」（命令 save）；保存由宿主做，存好后调 markSaved()。 */
   'save': CustomEvent<Record<string, never>>
   /** 按了菜单栏最右端的关闭钮（closable 开着时）。设计器自己不做别的，关掉或回到列表、有未保存的改动时先问，都由宿主做。 */
   'close': CustomEvent<Record<string, never>>
@@ -1362,6 +1362,7 @@ export class XhReportDesigner extends XhReactiveElement {
     canvas.addEventListener('contextmenu', this.#onContextMenu)
     canvas.addEventListener('wheel', this.#onWheel, { passive: false })
     menuTrigger.addEventListener('keydown', this.#onKeyDown)
+    frame.addEventListener('keydown', this.#onFrameKeyDown)
     scroller.addEventListener('scroll', () => this.#renderSelection(), { passive: true })
     this.#resize?.disconnect()
     if (typeof ResizeObserver === 'function') {
@@ -1857,7 +1858,7 @@ export class XhReportDesigner extends XhReactiveElement {
     const scroller = layers.scroller
     if (event.target === scroller && (event.offsetX >= scroller.clientWidth || event.offsetY >= scroller.clientHeight))
       return
-    scroller.focus({ preventScroll: true })
+    this.#focusCanvas()
     this.#autoFit = false
     if (this.#panTool()) {
       this.#startPan(event)
@@ -2265,18 +2266,23 @@ export class XhReportDesigner extends XhReactiveElement {
     return sourced === undefined ? { accept: true, ghost: 'hide' } : { accept: true }
   }
 
-  /** 在落点新建拖进来的卡片并选中它；物料来源的条目交给来源按落点格插入。 */
+  /**
+   * 在落点新建拖进来的卡片并选中它；物料来源的条目交给来源按落点格插入。
+   * 焦点先从物料交给画布再放下：接着按的撤销、删除与方向键落在画布上，来源打开对话框的，关掉后也回到画布。
+   */
   #dropCard(): void {
     const drop = this.#drop
     this.#clearDrop()
     if (!drop || this.readonly || !this.#dashboard())
       return
     if (drop.sourced) {
+      this.#focusCanvas()
       this.#paletteView?.insert(drop.item, this.#context(), { x: drop.x, y: drop.y })
       return
     }
     if (!this.#model.palette.has(drop.item))
       return
+    this.#focusCanvas()
     const template = this.#template(drop.item)
     this.#revealAdded(this.addCard({ ...template, layout: { ...template.layout, x: drop.x, y: drop.y } }))
   }
@@ -2319,7 +2325,7 @@ export class XhReportDesigner extends XhReactiveElement {
     return { accept: true }
   }
 
-  /** 把字段加进落点卡片或主体视图的对应列表，补全卡片的必填绑定，合为一步撤销；落在卡片上时选中它。 */
+  /** 把字段加进落点卡片或主体视图的对应列表，补全卡片的必填绑定，合为一步撤销；落在卡片上时选中它。焦点交给画布。 */
   #dropField(): void {
     const drop = this.#fieldDrop
     this.#clearDrop()
@@ -2332,6 +2338,7 @@ export class XhReportDesigner extends XhReactiveElement {
     if (!owner || type === undefined)
       return
     const target = drop.card === undefined ? {} : { card: drop.card }
+    this.#focusCanvas()
     editor.execute(withFilledBindings(document, target, planAddFieldItem(document, target, fieldList(owner, type), drop.field), this.#extensions ?? NO_EXTENSIONS))
     if (drop.card !== undefined)
       editor.select({ cards: [drop.card] })
@@ -2377,6 +2384,11 @@ export class XhReportDesigner extends XhReactiveElement {
     return layers !== undefined && (target === layers.scroller || target === layers.menuTrigger)
   }
 
+  /** 把焦点交给画布，页面不跟着滚。 */
+  #focusCanvas(): void {
+    this.#layers?.scroller.focus({ preventScroll: true })
+  }
+
   /** 选了右键菜单的条目：执行那条命令。 */
   readonly #onMenuSelect = (event: Event): void => {
     const { value } = (event as CustomEvent<{ value: string }>).detail
@@ -2406,10 +2418,7 @@ export class XhReportDesigner extends XhReactiveElement {
         event.preventDefault()
       return
     }
-    const context = this.#context()
-    const hit = commandForShortcut(this.#model.commands.values(), event, context, this.#kbdPlatform())
-    if (hit) {
-      hit.run(context)
+    if (this.#runShortcut(event)) {
       event.preventDefault()
       return
     }
@@ -2432,6 +2441,29 @@ export class XhReportDesigner extends XhReactiveElement {
     }
     if (handled)
       event.preventDefault()
+  }
+
+  /**
+   * 焦点在画布外（工具栏、菜单栏、面板）时的按键：只认带 Ctrl / ⌘ 的快捷键，单键留给那里的控件，焦点留在原处。
+   * 焦点在画布上时由 #onKeyDown 处理；焦点在文字输入里、或控件已经处理过这个键时不接，输入框自己的撤销照旧。
+   */
+  readonly #onFrameKeyDown = (event: KeyboardEvent): void => {
+    if (!this.#editor || this.#gesture || this.#pan || event.defaultPrevented || !(event.ctrlKey || event.metaKey))
+      return
+    if (this.#isCanvasFocus(event.target) || isTypingTarget(event.target))
+      return
+    if (this.#runShortcut(event))
+      event.preventDefault()
+  }
+
+  /** 执行快捷键命中、此刻可用的命令；没有命中时返回 false。 */
+  #runShortcut(event: KeyboardEvent): boolean {
+    const context = this.#context()
+    const hit = commandForShortcut(this.#model.commands.values(), event, context, this.#kbdPlatform())
+    if (!hit)
+      return false
+    hit.run(context)
+    return true
   }
 
   /** 只选中一张卡片时，方向键挪一格，Shift 加方向键改大小一格；同一张卡片连续按、相隔不超过 1 秒的并成一步撤销。 */

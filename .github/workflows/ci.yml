@@ -47,6 +47,15 @@ jobs:
         run: pnpm typecheck
       - name: Test
         run: pnpm test
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('report/pnpm-lock.yaml') }}
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: 浏览器测试（真实 Chromium）
+        run: pnpm test:browser
 
   docs:
     name: 文档站

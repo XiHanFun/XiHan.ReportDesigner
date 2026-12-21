@@ -14,7 +14,7 @@ XiHan.ReportDesigner 是框架无关的报表设计器，以原生 Web Component
 | pnpm | 工作区包管理 |
 | TypeScript | 类型与源码 |
 | tsdown | 库打包（ESM only） |
-| Vitest | 单元测试 |
+| Vitest | 单元测试（jsdom）与浏览器测试（Playwright 的 Chromium） |
 | Web Components（Light DOM） | 对外交付形态 |
 | ESLint + oxlint（@antfu/eslint-config） | Lint |
 
@@ -68,6 +68,7 @@ Node.js 与 pnpm 的最低版本见 `report/package.json` 的 `engines`，其余
 | 构建 | `pnpm build` |
 | 类型检查 | `pnpm typecheck` |
 | 单测 | `pnpm test` |
+| 浏览器测试（真实 Chromium，首次先 `pnpm exec playwright install chromium`） | `pnpm test:browser` |
 | Lint | `pnpm lint` |
 | 产物契约（publint + attw，先 build） | `pnpm gate:publish` |
 | 冒烟（在临时空项目里装包、类型检查与打包） | `pnpm smoke --pack`（要拿同级 XiHan.UI 的源码代替 npm 上的 UI 时加 `--ui ../../XiHan.UI/ui`） |
@@ -138,7 +139,7 @@ Node.js 与 pnpm 的最低版本见 `report/package.json` 的 `engines`，其余
 - 发一个版本的步骤：
   1. 在 `report/` 跑 VersionUpgrade，选发布通道与升级级别；看一遍三个包的 `package.json`、`CHANGELOG.md` 与 `.changeset/` 的改动。
   2. 在 `docs/changelog.md` 补这一版的一节，日期写计划发布的那天；发布推迟了另起一笔改日期。
-  3. `report/` 跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`、`pnpm gate:publish`、`pnpm smoke --pack`，`docs/` 跑文档站门禁，再跑 `git diff --check`；全过再提交 `build: v<版本>`。
+  3. `report/` 跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`、`pnpm test:browser`、`pnpm gate:publish`、`pnpm smoke --pack`，`docs/` 跑文档站门禁，再跑 `git diff --check`；全过再提交 `build: v<版本>`。
   4. 推 dev，等 dev 上的 CI 全绿。
   5. 发布分支从 dev 快进（预览版 `git fetch . dev:preview`，正式版 `git fetch . dev:main`，不是快进就停下查），推发布分支，等上面的 CI 全绿。
   6. 在版本提交上打 `v<版本>` 标签并推送，Release 发包、建 GitHub Release、冒烟、部署文档站；发完用 `npm view @xihan-report/designer dist-tags` 核对（正式版发出前 `rc` 与 `latest` 都指这一版）。
@@ -158,7 +159,7 @@ Node.js 与 pnpm 的最低版本见 `report/package.json` 的 `engines`，其余
 - 保留用户已有和无关改动；不要 reset、checkout 或清理它们。
 - 使用 Conventional Commits：`<type>(<scope>): <中文说明>`，scope 取 `core`、`runtime`、`designer`、`docs`、`repo`。
 - 提交信息只写一行标题，不写正文。说明一句话讲这次改动的结果，不超过 40 个字（汉字、字母、数字、标点各算一个，末尾的 `（ADR-NNNN）` 不计）；不再用「：」「；」往下展开，不罗列文件、成员、取值与改前改后，不写测试数量与门禁结果，这些细节写进 变更集、更新日志或 PR 描述。细则见 `commit-msg` 技能。
-- 一项完整功能一个提交；改 `report/` 的提交前跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`，改 `docs/` 的在 `docs/` 跑 `pnpm gate:gen`、`pnpm check:examples`、`pnpm lint`、`pnpm typecheck`、`pnpm build`，都要过 `git diff --check`。
+- 一项完整功能一个提交；改 `report/` 的提交前跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`、`pnpm test:browser`，改 `docs/` 的在 `docs/` 跑 `pnpm gate:gen`、`pnpm check:examples`、`pnpm lint`、`pnpm typecheck`、`pnpm build`，都要过 `git diff --check`。
 - 不推送、不发布、不创建远程 PR，除非用户明确要求。
 
 ## 禁止事项
