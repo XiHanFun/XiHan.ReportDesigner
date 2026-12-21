@@ -1276,7 +1276,7 @@ export class XhReportDesigner extends XhReactiveElement {
     })
     const preview = createAuthoredElement(doc, 'div', { 'data-part': 'preview', 'hidden': true })
     const workspace = createAuthoredElement(doc, 'div', { 'data-part': 'workspace' }, [menu, preview])
-    const palette = createGeneratedElement(doc, 'xh-designer-palette', { 'data-part': 'palette', 'slot': 'palette' }) as XhDesignerPaletteElement
+    const palette = createGeneratedElement(doc, 'xh-designer-palette', { 'data-part': 'palette', 'slot': 'palette', 'searchable': true }) as XhDesignerPaletteElement
     palette.headless = true
     palette.addEventListener('item-activate', this.#onPaletteActivate)
     const data = new DataPanel({
