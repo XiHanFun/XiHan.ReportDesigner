@@ -23,7 +23,7 @@ pwsh scripts/release/VersionUpgrade.ps1 -Channel keep -Level derived -Yes
 从 0.0.0 进 rc 只会出 `1.0.0-rc.0`。首发时的做法，结果是 `build: v1.0.0-rc.1` 那一笔：
 
 1. `pnpm exec changeset pre enter rc`，必须在第 2 步之前，`initialVersions` 才记下真实的 0.0.0。
-2. 三个公开包的 `version` 临时改成 `1.0.0-rc.0`，playground 不动。
+2. 三个公开包的 `version` 临时改成 `1.0.0-rc.0`。
 3. `VersionUpgrade.ps1 -Channel keep -Level derived -Yes`，推导出 `1.0.0-rc.0 -> 1.0.0-rc.1`。
 
 ## 拿不准时先在临时 worktree 里试

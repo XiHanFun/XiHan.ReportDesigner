@@ -20,6 +20,6 @@ description: 为 XiHan.ReportDesigner 准备、审查或创建 Pull Request 时�
 - 标题用 Conventional Commit 形态，scope 取 `core`、`runtime`、`designer`、`docs`、`repo`，概括使用者能感知的影响。
 - 影响范围按模板写模型层 core、运行时 runtime、设计器 designer、构建工程或文档，再点名受影响的元素、报表定义字段与扩展点，不堆文件名。
 - 自测清单只勾实际跑过的：`report/` 的 `pnpm lint`、`build`、`typecheck`、`test`；动了包的产物或 `exports` 的补 `gate:publish` 与 `smoke --pack`；改了 `docs/` 的补 `gate:gen`、`check:examples`、`lint`、`typecheck`、`build`。没跑或失败的写明原因。「未引入第三方运行时依赖」「模板仍是纯数据」两条对照 diff 核过再勾。
-- 公开面变化要有正确级别的变更集；破坏性变化写清旧写法与新写法。界面上的改动在「补充说明 / 截图」附 playground 或文档站的截图。
+- 公开面变化要有正确级别的变更集；破坏性变化写清旧写法与新写法。界面上的改动在「补充说明 / 截图」附文档站的截图。
 
 只要求草稿时只输出标题和正文，不写远程。明确要求创建 PR 时，确认分支已推送后用 `gh pr create --base dev`；可以推送当前分支，但不 force push、不合并、不改其他远端状态。创建后返回 PR 链接。

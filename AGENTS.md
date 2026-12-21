@@ -51,11 +51,10 @@ Node.js 与 pnpm 的最低版本见 `report/package.json` 的 `engines`，其余
 └─ report/                           # pnpm monorepo 根
    ├─ .changeset/                 # changesets 配置与待发布的变更集
    ├─ scripts/release/            # 发版脚本：VersionUpgrade、锁步与标签核对、产物契约、预发布版跟上 latest、冒烟（smoke/ 是冒烟用的宿主项目模板）
-   ├─ packages/
-   │  ├─ core/                    # @xihan-report/core：模型层，纯 TS，不碰 DOM
-   │  ├─ runtime/                 # @xihan-report/runtime：业务页面用的运行时元素；./xlsx 子入口把报表排成 @xihan-ui/xlsx 的工作表，./design 子入口给设计器画布复用计算与渲染
-   │  └─ designer/                # @xihan-report/designer：设计器元素
-   └─ playground/                 # @xihan-report/playground：开发预览页（private，不发布）
+   └─ packages/
+      ├─ core/                    # @xihan-report/core：模型层，纯 TS，不碰 DOM
+      ├─ runtime/                 # @xihan-report/runtime：业务页面用的运行时元素；./xlsx 子入口把报表排成 @xihan-ui/xlsx 的工作表，./design 子入口给设计器画布复用计算与渲染
+      └─ designer/                # @xihan-report/designer：设计器元素
 ```
 
 仓库根没有 package.json，库命令在 `report/` 执行，文档站命令在 `docs/` 执行。
@@ -65,7 +64,7 @@ Node.js 与 pnpm 的最低版本见 `report/package.json` 的 `engines`，其余
 | 任务 | 命令 |
 | --- | --- |
 | 安装 | `pnpm install --frozen-lockfile` |
-| 开发预览 | `pnpm dev`（http://localhost:5193） |
+| 开发预览 | 构建后在 `docs/` 跑 `pnpm dev`，打开 `/preview` |
 | 构建 | `pnpm build` |
 | 类型检查 | `pnpm typecheck` |
 | 单测 | `pnpm test` |
@@ -76,10 +75,7 @@ Node.js 与 pnpm 的最低版本见 `report/package.json` 的 `engines`，其余
 
 `pnpm build` 按依赖拓扑依次构建 core、runtime、designer。runtime 与 designer 经包的 `exports` 读取上游 dist，改了上游先重建再验证下游。
 
-开发预览页在 `report/playground`，用 Vite 起在 5193 端口（strictPort）：「明细表」「分组报表」「交叉表」「看板」四个页签各放一份示例报表，数据是按固定种子生成的一年销售订单；看板里环形图、条形图、日历热力图与「商品与渠道」表格卡片都能点选联动；工具栏可刷新、导出 xlsx，开关切换中文语言包，以及让取数回调返回明细行或模拟后端按请求聚合；下方滚动显示查看器派发的事件，点表格的一格可以看到下钻用的 action。「设计器」页签用 `<xh-report-designer>` 打开同一组示例报表（缺省看板，页签内可切换），事件记录同时显示设计器派发的 schema-change、selection-change 等事件，Ctrl+S 记为已保存。
-它直接引用各包的源码，改了源码即时生效，不必先 `pnpm build`；`@xihan-ui/*` 是 npm 上的正式包，装好依赖即可启动：`pnpm dev`。
-
-这是开发预览，不是产品：页面只用 UI 的令牌、皮肤与元素，不另写一套样式，也不进任何发布物。
+界面改动在文档站的整页预览里看：先在 `report/` 构建（只改了一个包就只构建它，如 `pnpm --filter @xihan-report/designer build`），再在 `docs/` 跑 `pnpm dev`，打开 `/preview`。根仓 `.claude/launch.json` 登记为 `xihan-docs-report`，地址是 http://localhost:5187/preview。文档站经 `link:` 读各包的 dist，改了源码要重新构建才看得到。
 
 ## 文档站（`docs/`）
 
