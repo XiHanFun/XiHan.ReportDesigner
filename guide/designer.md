@@ -32,7 +32,7 @@ designer.dataProvider = async () => ({ kind: 'rows', rows })
 designer.schema = schema
 ```
 
-每改一步派发 `schema-change`，detail 带新的报表、这一步的操作与来由（执行、撤销、重做或装载）。设计器不自己存：在画布上按 Ctrl+S（macOS 上 ⌘S），或点「文件」菜单的「保存」（命令 `save`）时派发 `save`，宿主把报表存好后调 `markSaved()`，`dirty` 与 `dirty-change` 据此判断有没有未保存的改动：
+每改一步派发 `schema-change`，detail 带新的报表、这一步的操作与来由（执行、撤销、重做或装载）。设计器不自己存：在设计器里按 Ctrl+S（macOS 上 ⌘S），或点「文件」菜单的「保存」（命令 `save`）时派发 `save`，宿主把报表存好后调 `markSaved()`，`dirty` 与 `dirty-change` 据此判断有没有未保存的改动：
 
 ```ts
 designer.addEventListener('dirty-change', (event) => {
@@ -122,7 +122,9 @@ export function wireLayout(designer: XhReportDesigner): void {
 
 ## 快捷键
 
-画布在 Tab 顺序里只占一个位置：卡片里的图例、图形与表格行在设计时只用来看，不接收焦点，点在上面就是点那张卡片。焦点在画布上时：
+画布在 Tab 顺序里只占一个位置：卡片里的图例、图形与表格行在设计时只用来看，不接收焦点，点在上面就是点那张卡片。从物料面板拖进卡片、或把字段拖到卡片上之后，焦点交给画布，接着就能撤销、挪动或删除。
+
+下表的按键在焦点停在画布上时生效；带 Ctrl/⌘ 的除复制、剪切、粘贴与滚轮外，焦点停在工具栏、菜单栏与面板上时也生效，焦点留在原处。正在输入文字时不接，输入框里的 Ctrl/⌘ + Z 仍是它自己的撤销。
 
 | 按键 | 作用 |
 | --- | --- |

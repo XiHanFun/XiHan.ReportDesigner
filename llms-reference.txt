@@ -682,7 +682,7 @@
 | `dirty-change` | `{ dirty: boolean }` | 与保存点相比有没有改动变了。 |
 | `history-change` | `HistorySnapshot` | 撤销历史变了：执行（含并入上一步）、撤销、重做、跳转、装载、清空与保存之后都派发，拖动等事务进行中不派发。detail 是此刻的 historyState。 |
 | `issues-change` | `{ issues: readonly ValidationIssue[] }` | 报表的校验问题变了。 |
-| `save` | `Record<string, never>` | 在画布上按了 Ctrl+S（macOS 上 ⌘S），或点了「文件」菜单的「保存」（命令 save）；保存由宿主做，存好后调 markSaved()。 |
+| `save` | `Record<string, never>` | 在设计器里按了 Ctrl+S（macOS 上 ⌘S），或点了「文件」菜单的「保存」（命令 save）；保存由宿主做，存好后调 markSaved()。 |
 | `close` | `Record<string, never>` | 按了菜单栏最右端的关闭钮（closable 开着时）。设计器自己不做别的，关掉或回到列表、有未保存的改动时先问，都由宿主做。 |
 | `mode-change` | `{ mode: ReportDesignerMode }` | 在设计与预览之间切换了。 |
 | `card-dblclick` | `{ id: string }` | 双击了一张卡片。 |
