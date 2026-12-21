@@ -1,5 +1,15 @@
 # @xihan-report/designer
 
+## 1.2.1
+
+### Patch Changes
+
+- 49b8472: **修复** 画布焦点与快捷键：从物料面板拖进卡片、或把字段拖到卡片上之后，焦点交给画布，接着按 Ctrl / ⌘ + Z 就能撤销；焦点停在工具栏、菜单栏与面板上时，带 Ctrl / ⌘ 的快捷键（撤销、重做、保存等）也生效，正在输入文字时除外。
+- 9389348: **调整** `@xihan-ui/*` 的 peer 依赖范围升到 `^6.3.1`，宿主要把 XiHan.UI 一起升到 6.3.1 及以上。撤销撤到底、重做到头时，焦点留在工具栏的按钮上，接着按快捷键照常起作用。
+- Updated dependencies [9389348]
+  - @xihan-report/core@1.2.1
+  - @xihan-report/runtime@1.2.1
+
 ## 1.2.0
 
 ### Minor Changes
