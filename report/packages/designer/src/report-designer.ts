@@ -159,14 +159,17 @@ const ZOOM_LIMITS = DEFAULT_ZOOM_LIMITS
 /** 缩放倍数差不到这么多时当作没变。 */
 const ZOOM_EPSILON = 1e-3
 
+/** 左栏的缺省宽度：数据集、报表参数、物料与结构四张选项卡排得下一行。 */
+const START_SIZE = 20
+
 /**
- * 外框的命名区：照外框的缺省区表，左侧在物料上面叠数据集与报表参数，右侧在属性上面叠字段栏。历史记录是内置扩展的面板，登记在这些之后。
- * 同一侧的宽度取该侧第一个区的，所以挪到叠在最上面的那块上。
+ * 外框的命名区：照外框的缺省区表，左栏在物料前面加数据集与报表参数两张选项卡，右栏在属性前面加字段栏。
+ * 历史记录是内置扩展的面板，登记在这些之后。一栏的宽度取这一栏第一个区的。
  */
 const FRAME_REGIONS: readonly DesignerFrameRegion[] = DESIGNER_FRAME_REGIONS.flatMap((region): DesignerFrameRegion[] => {
   const { size, ...rest } = region
   if (region.name === 'palette')
-    return [{ name: 'datasets', position: 'start', ...(size === undefined ? {} : { size }) }, { name: 'parameters', position: 'start' }, rest]
+    return [{ name: 'datasets', position: 'start', size: START_SIZE }, { name: 'parameters', position: 'start' }, rest]
   if (region.name === 'properties')
     return [{ name: 'wells', position: 'end', ...(size === undefined ? {} : { size }) }, rest]
   return [region]
@@ -209,7 +212,7 @@ interface Layers {
   readonly wells: Wells
   readonly properties: PropertiesPanel
   readonly issues: IssuesPanel
-  /** 数据集与报表参数两块卡片面板头上的导入钮。 */
+  /** 数据集与报表参数两块面板的导入钮。 */
   readonly datasetActions: DesignerPanelActions<ReportDesignerContext>
   readonly parameterActions: DesignerPanelActions<ReportDesignerContext>
   /** 导入字段对话框。 */
@@ -1317,7 +1320,7 @@ export class XhReportDesigner extends XhReactiveElement {
     })
     properties.element.headless = true
     issues.element.headless = true
-    // 问题列表带计数的严重程度开关放进它所在卡片的面板头
+    // 问题列表带计数的严重程度开关放进它那张选项卡的操作钮里
     const issueSummary = issues.element.summary
     issueSummary.slot = 'issues-actions'
     const datasetActions = createPanelActions<ReportDesignerContext>(doc, 'datasets')
@@ -1512,7 +1515,7 @@ export class XhReportDesigner extends XhReactiveElement {
     return this.#layoutPolicy
   }
 
-  /** 报表参数那块卡片有没有东西可看可做：有参数，或者能新增参数。 */
+  /** 报表参数那块面板有没有东西可看可做：有参数，或者能新增参数。 */
   #hasParameters(): boolean {
     return (this.#editor?.document.parameters?.length ?? 0) > 0 || (!this.readonly && canEditData('parameter', this.#datasetEditing()))
   }
@@ -1523,7 +1526,7 @@ export class XhReportDesigner extends XhReactiveElement {
   }
 
   /**
-   * 这个区此刻登记不登记：菜单栏常开；预览态只登记菜单栏、工具栏与画布；没有报表参数又不能新增时不登记那块卡片，
+   * 这个区此刻登记不登记：菜单栏常开；预览态只登记菜单栏、工具栏与画布；没有报表参数又不能新增时不登记那块面板，
    * 设置里关了工具栏或状态栏时不登记它们（命令照样能经快捷键、菜单栏与右键菜单执行）。
    */
   #registers(name: string): boolean {
@@ -1539,8 +1542,8 @@ export class XhReportDesigner extends XhReactiveElement {
   }
 
   /**
-   * 外框的区：工具栏与画布带上本地化的区名（分隔条的无障碍名称要用）；数据集、报表参数、物料、字段栏、属性与问题画成卡片，
-   * 面板头写标题、图标与帮助，属性卡片的副标题是当前编辑的对象。设计态后面接扩展面板的区；内容与扩展都没变时不重设。
+   * 外框的区：工具栏与画布带上本地化的区名（分隔条的无障碍名称要用）；数据集、报表参数、物料、字段栏、属性与问题各是一张选项卡，
+   * 写标题、图标与帮助，属性的副标题是当前编辑的对象。设计态后面接扩展面板的区；内容与扩展都没变时不重设。
    * 面板布局取设置里的 layout.panels，缺省取 defaultLayout，管控从 settingsPolicy 换算。
    */
   #syncFrame(frame: XhDesignerFrameElement, t: ReportDesignerTranslations): void {
@@ -2154,7 +2157,7 @@ export class XhReportDesigner extends XhReactiveElement {
         layers.settings.toolbar = source
       }
       this.#renderSelectionBar(layers, context)
-      // 面板头的导入钮：datasetEditing 不够或只读时不出现
+      // 面板操作钮里的导入钮：datasetEditing 不够或只读时不出现
       layers.datasetActions.update(this.#canImport('dataset') ? ['import-dataset', 'import-fields'] : [], commands, context, t.datasets)
       layers.parameterActions.update(this.#canImport('parameters') ? ['import-parameters'] : [], commands, context, t.parameters)
       this.#syncHelp(layers, context)

@@ -158,7 +158,7 @@ const designer: ReportDesignerLocale = {
   label: '報表設計器',
   canvas: '畫布',
   datasets: '資料集',
-  parameters: '報表參數',
+  parameters: '參數',
   wells: '欄位',
   lists: {
     dimensions: '維度',
@@ -193,7 +193,7 @@ const designer: ReportDesignerLocale = {
     preview: { title: '預覽', description: '依資料與參數執行報表，看使用者看到的樣子。「檢視」選單裡也能在設計與預覽之間切換。' },
   },
   helpNotes: [
-    '把資料面板裡的欄位拖曳到卡片上或欄位卡片裡，決定卡片顯示什麼：數值欄位成為量值，其餘成為維度。',
+    '把資料集裡的欄位拖曳到卡片上，或拖進「欄位」分頁，決定卡片顯示什麼：數值欄位成為量值，其餘成為維度。',
     '看板上拖曳卡片移動位置，拖曳邊角調整大小，都對齊格線；選取卡片後，它下方的尺寸徽標依格調整寬高。',
     '切到預覽，依資料與參數執行報表。按 Ctrl+S（macOS 上 ⌘S）儲存，報表存在哪裡由所在系統決定。',
   ],

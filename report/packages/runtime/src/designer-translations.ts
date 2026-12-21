@@ -56,7 +56,7 @@ export interface ReportDesignerTranslations {
   /** 设计器的可及名。 */
   readonly label: string
   readonly canvas: string
-  /** 数据集与报表参数两块卡片的标题。 */
+  /** 数据集与报表参数两块面板的标题。 */
   readonly datasets: string
   readonly parameters: string
   /** 字段栏的标题。 */

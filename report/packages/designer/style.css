@@ -182,13 +182,13 @@ xh-report-designer [data-canvas-tool='pan'] [data-part='canvas'][data-gesture='p
   cursor: grabbing;
 }
 
-/* 数据集与报表参数两块卡片的正文：一棵树，下面是新增钮 */
+/* 数据集与报表参数两块面板的正文：一棵树，下面是新增钮 */
 xh-report-designer :is([data-part='datasets'], [data-part='parameters']) {
   display: flex;
   flex-direction: column;
-  gap: var(--xh-space-3);
+  gap: var(--xh-space-2);
   min-block-size: 0;
-  padding: var(--xh-space-3);
+  padding: var(--xh-space-2);
   font-size: var(--xh-font-size-sm);
 }
 
@@ -204,9 +204,9 @@ xh-report-designer :is([data-part='datasets'], [data-part='parameters']) [data-x
 xh-report-designer [data-part='wells'] {
   display: flex;
   flex-direction: column;
-  gap: var(--xh-space-3);
+  gap: var(--xh-space-2);
   min-block-size: 0;
-  padding: var(--xh-space-3);
+  padding: var(--xh-space-2);
   font-size: var(--xh-font-size-sm);
 }
 
@@ -222,7 +222,7 @@ xh-report-designer [data-part='wells-hint'] {
 xh-report-designer [data-part='well-lists'] {
   display: flex;
   flex-direction: column;
-  gap: var(--xh-space-3);
+  gap: var(--xh-space-2);
 }
 
 xh-report-designer [data-part='well'] {

@@ -11,6 +11,7 @@ import { DesignerExtensionError } from '@xihan-ui/designer-kit'
 import { DESIGNER_COMMANDS_EN_US, DESIGNER_COMMON_KEYS, DESIGNER_SETTING_KEYS } from '@xihan-ui/designer-shell'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineReportDesigner, REPORT_DESIGNER_HELP_URL, REPORT_TOOLBAR_LAYOUT, REPORT_VERSION } from '../src'
+import { panelTab } from './helpers'
 
 const board: ReportDocument = {
   schemaVersion: 1,
@@ -184,12 +185,12 @@ describe('设置', () => {
     const label = (): string | null => labelOf(designer)
     const name = (id: string): string | null => designer.querySelector(`[data-part="command-bar"] button[value="${id}"]`)!.getAttribute('aria-label')
     const menus = (): string[] => designer.querySelector<HTMLElement & { collection?: { label?: string }[] }>('xh-menubar')!.collection!.map(node => node.label ?? '')
-    expect([label(), name('undo'), menus().at(3), designer.querySelector('[data-region="datasets"] [data-part="panel-title"]')!.textContent]).toEqual(['Designer actions', 'Undo', 'Data', 'Datasets'])
+    expect([label(), name('undo'), menus().at(3), panelTab(designer, 'datasets')!.textContent]).toEqual(['Designer actions', 'Undo', 'Data', 'Datasets'])
     designer.settings = { [DESIGNER_SETTING_KEYS.language]: 'zh-CN' }
     for (let round = 0; round < 50 && (designer.xhConfig as { locale?: string }).locale !== 'zh-CN'; round++)
       await new Promise(resolve => setTimeout(resolve, 10))
     await settle(designer)
-    expect([(designer.xhConfig as { locale?: string }).locale, label(), name('undo'), menus().at(3), designer.querySelector('[data-region="datasets"] [data-part="panel-title"]')!.textContent]).toEqual(['zh-CN', '设计器操作', '撤销', '数据', '数据集'])
+    expect([(designer.xhConfig as { locale?: string }).locale, label(), name('undo'), menus().at(3), panelTab(designer, 'datasets')!.textContent]).toEqual(['zh-CN', '设计器操作', '撤销', '数据', '数据集'])
     expect(designer.xhConfig.translations).toHaveProperty(['xh-report-designer'])
     expect([other.xhConfig, labelOf(other)]).toEqual([{}, 'Designer actions'])
     designer.settings = {}

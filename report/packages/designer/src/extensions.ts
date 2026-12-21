@@ -238,7 +238,7 @@ const BUILTIN_PALETTE: readonly ReportPaletteItem[] = REPORT_CARD_TYPES.map(type
   template: (dataset: string) => cardTemplate(type, dataset),
 }))
 
-/** 历史记录面板：缺省隐藏，打开后在右栏属性下面，面板头是清空历史；只读时只能看。 */
+/** 历史记录面板：缺省隐藏，打开后在右栏最后，操作钮是清空历史；只读时只能看。 */
 const HISTORY_PANEL = createHistoryPanel<ReportDesignerContext>({
   snapshot: ({ designer }) => designer.historyState,
   goTo: ({ designer }, position) => void designer.goToHistory(position),

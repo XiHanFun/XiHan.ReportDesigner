@@ -158,7 +158,7 @@ const designer: ReportDesignerLocale = {
   label: 'レポートデザイナー',
   canvas: 'キャンバス',
   datasets: 'データセット',
-  parameters: 'レポートパラメーター',
+  parameters: 'パラメーター',
   wells: 'フィールド',
   lists: {
     dimensions: 'ディメンション',

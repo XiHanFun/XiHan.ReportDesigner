@@ -251,8 +251,8 @@ type ReportAddCardInit = | (BuiltinNewCard extends infer C ? C extends BuiltinNe
 | --- | --- | --- | --- |
 | `label` | `string` | 设计器的可及名。 | 报表设计器 |
 | `canvas` | `string` |  | 画布 |
-| `datasets` | `string` | 数据集与报表参数两块卡片的标题。 | 数据集 |
-| `parameters` | `string` |  | 报表参数 |
+| `datasets` | `string` | 数据集与报表参数两块面板的标题。 | 数据集 |
+| `parameters` | `string` |  | 参数 |
 | `wells` | `string` | 字段栏的标题。 | 字段 |
 | `lists` | `Readonly<Record<string, string>>` | 字段栏各列表的名字：dimensions、measures、series、rows、columns（交叉表的列维度）、groups、tableColumns（明细表与分组报表的列）。 | （按键对照） |
 | `palette` | `string` | 物料面板的标题，也是外框里这个区的名字。 | 物料 |

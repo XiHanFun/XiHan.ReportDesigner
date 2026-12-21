@@ -20,6 +20,7 @@ import { EyeIcon, MapIcon, PanelLeftIcon } from '@xihan-ui/icons'
 import { setXhConfig } from '@xihan-ui/web-components'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createReportDesignerModel, defineReportDesigner, REPORT_CARD_TYPE_ICONS, REPORT_DESIGNER_HELP_URL, REPORT_DESIGNER_PANELS, REPORT_MENU_LAYOUT } from '../src'
+import { hidePanel, panelTool } from './helpers'
 
 function metric(id: string, x: number): DashboardView['cards'][number] {
   return {
@@ -739,14 +740,14 @@ describe('<xh-report-designer>：编辑', () => {
     expect([0, 1].map(index => cell(paid, index, 'value').querySelector('xh-text-field')!.hasAttribute('read-only'))).toEqual([true, true])
   })
 
-  it('问题列表放在画布下方，列出校验问题与所在卡片，错误、警告数在面板头里；点问题选中卡片', async () => {
+  it('问题列表放在画布下方，列出校验问题与所在卡片，错误、警告数在选项卡行的操作钮里；点问题选中卡片', async () => {
     const designer = await mount()
     const issues = designer.querySelector('xh-designer-issues')!
     expect(issues.closest('[data-region="issues"]')).not.toBeNull()
     designer.execute([{ type: 'updateCard', id: 'pie', changes: [{ path: ['chart', 'nameField'], value: 'ghost' }] }])
     await designer.updateComplete
     expect(issues.items).toEqual([expect.objectContaining({ subject: '各区域', message: 'Unknown dimension "ghost"' })])
-    const filter = designer.querySelector('[data-region="issues"] [data-part="panel-actions"] > [data-part="filter"]')!
+    const filter = panelTool(designer, 'issues', 'panel-actions')!.querySelector(':scope > [data-part="filter"]')!
     expect(filter).not.toBeNull()
     expect(issues.querySelector('[data-part="filter"]')).toBeNull()
     expect(filter.textContent).toContain('1')
@@ -779,7 +780,7 @@ describe('<xh-report-designer>：编辑', () => {
     transform(designer, 'end', 'move', 'a', { x: 10, y: 170, width: 400, height: 80 })
     await designer.updateComplete
     expect(['pie', 'a', 'b'].map(issue)).toEqual([null, 'warning', null])
-    const counts = designer.querySelectorAll('[data-region="issues"] [data-part="filter"] [data-severity]')
+    const counts = panelTool(designer, 'issues', 'panel-actions')!.querySelectorAll('[data-part="filter"] [data-severity]')
     expect([...counts].map(item => item.textContent)).toEqual(['0 errors', '1 warning'])
     designer.extensions = []
 
@@ -813,23 +814,23 @@ describe('<xh-report-designer>：编辑', () => {
     expect(modes).toEqual([{ mode: 'preview' }, { mode: 'design' }])
   })
 
-  it('数据集、报表参数、物料、字段栏、属性与问题画成卡片：面板头写标题与帮助，属性卡片的副标题是当前对象；三个零件 headless', async () => {
+  it('左、右、下三栏各一个面板，数据集、报表参数、物料、字段栏、属性与问题都是选项卡：选项卡写标题，操作钮里有帮助与属性的副标题；三个零件 headless', async () => {
     const designer = await mount()
     const t = DEFAULT_REPORT_DESIGNER_TRANSLATIONS
-    const title = (name: string): string | null | undefined => designer.querySelector(`[data-region="${name}"] [data-part="panel-title"]`)?.textContent
+    const tabs = (dock: string): (string | null)[] => Array.from(designer.querySelectorAll(`[data-part="dock"][data-dock="${dock}"] [data-xh-part="trigger"][value]`), node => node.textContent)
     const names = ['datasets', 'parameters', 'palette', 'wells', 'properties', 'issues']
-    expect(names.map(title)).toEqual([t.datasets, t.parameters, t.palette, t.wells, t.properties, t.issues])
+    expect(['start', 'end', 'bottom'].map(tabs)).toEqual([[t.datasets, t.parameters, t.palette, 'Structure'], [t.wells, t.properties], [t.issues]])
     const regions = designer.querySelector('xh-designer-frame')!.regions!
     expect(names.map(name => regions.find(region => region.name === name)?.help)).toEqual([t.datasetsHelp, t.parametersHelp, t.paletteHelp, t.wellsHelp, t.propertiesHelp, t.issuesHelp])
     expect(['xh-designer-palette', 'xh-designer-properties', 'xh-designer-issues'].map(tag => (designer.querySelector(tag) as HTMLElement & { headless?: boolean }).headless)).toEqual([true, true, true])
     designer.select({ cards: ['a'] })
     await designer.updateComplete
-    const subtitle = designer.querySelector('[data-region="properties"] [data-part="panel-subtitle"]')!.textContent
+    const subtitle = panelTool(designer, 'properties', 'panel-subtitle')!.textContent
     expect(subtitle).toBe((designer.querySelector('xh-designer-properties') as HTMLElement & { heading?: string }).heading)
     expect(subtitle).toContain('a')
   })
 
-  it('点卡片头的关闭钮收起那块面板：整份布局写进设置的 layout.panels 并派发 settings-change，外框的 layout-change 不冒出来；不登记的报表参数卡片再登记时照样显示', async () => {
+  it('面板「更多」菜单里隐藏那块面板：整份布局写进设置的 layout.panels 并派发 settings-change，外框的 layout-change 不冒出来；不登记的报表参数面板再登记时照样显示', async () => {
     const designer = await mount()
     const frame = designer.querySelector('xh-designer-frame')!
     const seen = events(designer, 'settings-change') as { key: string, value: { version: number, hidden: string[] }, settings: Record<string, unknown> }[]
@@ -839,8 +840,7 @@ describe('<xh-report-designer>：编辑', () => {
     }
     document.addEventListener('layout-change', count)
     try {
-      designer.querySelector<HTMLButtonElement>('[data-region="palette"] [data-part="panel-close"]')!.click()
-      await designer.updateComplete
+      await hidePanel(designer, 'palette')
       expect(seen).toHaveLength(1)
       expect([seen[0]!.key, seen[0]!.value.version, [...seen[0]!.value.hidden].sort()]).toEqual([DESIGNER_SETTING_KEYS.layout, 1, ['history', 'palette']])
       expect(seen[0]!.settings).toEqual({ [DESIGNER_SETTING_KEYS.layout]: seen[0]!.value })
@@ -850,8 +850,7 @@ describe('<xh-report-designer>：编辑', () => {
       designer.readonly = true
       await designer.updateComplete
       expect(frame.regions!.map(region => region.name)).not.toContain('parameters')
-      designer.querySelector<HTMLButtonElement>('[data-region="issues"] [data-part="panel-close"]')!.click()
-      await designer.updateComplete
+      await hidePanel(designer, 'issues')
       expect([...seen.at(-1)!.value.hidden].sort()).toEqual(['history', 'issues', 'palette'])
       designer.readonly = false
       await designer.updateComplete
@@ -1100,15 +1099,14 @@ describe('<xh-report-designer>：编辑', () => {
     }
   })
 
-  it('设置里关掉状态栏：外框不登记它；这时关掉一块卡片，设置里的状态栏开关照原样留着，再打开状态栏照样出现', async () => {
+  it('设置里关掉状态栏：外框不登记它；这时关掉一块面板，设置里的状态栏开关照原样留着，再打开状态栏照样出现', async () => {
     const designer = await mount()
     const frame = designer.querySelector('xh-designer-frame')!
     const names = (): string[] => frame.regions!.map(region => region.name)
     designer.settings = { [DESIGNER_SETTING_KEYS.statusBar]: false }
     await designer.updateComplete
     expect(names()).not.toContain('status')
-    designer.querySelector<HTMLButtonElement>('[data-region="issues"] [data-part="panel-close"]')!.click()
-    await designer.updateComplete
+    await hidePanel(designer, 'issues')
     expect(designer.settings![DESIGNER_SETTING_KEYS.statusBar]).toBe(false)
     expect(names()).not.toContain('status')
     designer.settings = { [DESIGNER_SETTING_KEYS.layout]: designer.settings![DESIGNER_SETTING_KEYS.layout]! }
@@ -1117,7 +1115,7 @@ describe('<xh-report-designer>：编辑', () => {
     expect(frame.showsPanel('issues')).toBe(false)
   })
 
-  it('历史记录卡片缺省隐藏，打开后在右栏属性下面：零件 headless，列出起点与各步，选一步跳过去；面板头是清空历史，只读时不可用', async () => {
+  it('历史记录缺省隐藏，打开后是右栏最后一张选项卡：零件 headless，列出起点与各步，选一步跳过去；操作钮是清空历史，只读时不可用', async () => {
     const designer = await mount()
     const frame = designer.querySelector('xh-designer-frame')!
     expect([frame.showsPanel('history'), designer.querySelector('xh-designer-history')]).toEqual([false, null])
@@ -1139,7 +1137,7 @@ describe('<xh-report-designer>：编辑', () => {
     await designer.updateComplete
     expect(designer.schema).toEqual(board)
     expect([history.snapshot!.position, history.snapshot!.entries.map(entry => entry.state)]).toEqual([snapshot.origin, ['undone', 'undone']])
-    const clear = (): HTMLButtonElement => designer.querySelector<HTMLButtonElement>('[data-region="history"] button[value="clear-history"]')!
+    const clear = (): HTMLButtonElement => panelTool(designer, 'history', 'panel-actions')!.querySelector<HTMLButtonElement>('button[value="clear-history"]')!
     expect(clear().disabled).toBe(false)
     designer.readonly = true
     await designer.updateComplete
@@ -1384,9 +1382,9 @@ describe('<xh-report-designer>：编辑', () => {
     expect([designer.getSelection(), revealed().at(-1)]).toEqual([{ cards: ['pie', 'a'] }, 'pie'])
   })
 
-  it('导入的入口在数据集与报表参数两块卡片的面板头，按 datasetEditing 出现：fields 只能导入参数，full 还能导入数据集与字段；只读时都没有', async () => {
+  it('导入的入口在数据集与报表参数两张选项卡的操作钮里，按 datasetEditing 出现：fields 只能导入参数，full 还能导入数据集与字段；只读时都没有', async () => {
     const designer = await mount()
-    const button = (region: string, command: string): HTMLButtonElement | null => designer.querySelector(`[data-region="${region}"] button[value="${command}"]`)
+    const button = (panel: string, command: string): HTMLButtonElement | null => panelTool(designer, panel, 'panel-actions')?.querySelector(`button[value="${command}"]`) ?? null
     expect([button('datasets', 'import-dataset'), button('datasets', 'import-fields'), button('parameters', 'import-parameters') !== null]).toEqual([null, null, true])
     designer.datasetEditing = 'full'
     await designer.updateComplete

@@ -158,7 +158,7 @@ const designer: ReportDesignerLocale = {
   label: '报表设计器',
   canvas: '画布',
   datasets: '数据集',
-  parameters: '报表参数',
+  parameters: '参数',
   wells: '字段',
   lists: {
     dimensions: '维度',
@@ -193,7 +193,7 @@ const designer: ReportDesignerLocale = {
     preview: { title: '预览', description: '按数据与参数运行报表，看使用者看到的样子。「视图」菜单里也能在设计与预览之间切换。' },
   },
   helpNotes: [
-    '把数据面板里的字段拖到卡片上或字段卡片里，决定卡片显示什么：数值字段进度量，其余进维度。',
+    '把数据集里的字段拖到卡片上，或拖进「字段」选项卡，决定卡片显示什么：数值字段进度量，其余进维度。',
     '看板上拖动卡片挪位置，拖边角改大小，都落在网格上；选中卡片后，它下方的尺寸徽标按格改宽高。',
     '切到预览，按数据与参数运行报表。按 Ctrl+S（macOS 上 ⌘S）保存，报表存在哪里由所在系统决定。',
   ],

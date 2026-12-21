@@ -3,7 +3,7 @@
  * Licensed under the MIT License. See LICENSE in the project root for license information.
  */
 
-// 数据面板：数据集与字段一棵树、报表参数一棵树，都用 <xh-tree> 画，各放进外框里的一块卡片（卡片头写标题，树不再自己写）。
+// 数据面板：数据集与字段一棵树、报表参数一棵树，都用 <xh-tree> 画，各是外框里的一张选项卡（选项卡写标题，树不再自己写）。
 // 点选的对象交给编辑模型的选择，字段按下拖动时经 designer-shell 的 startDrag 拖向字段栏与看板卡片。
 // 两棵树下各有新增按钮，树上按 Delete 删除选中的对象。
 
@@ -78,9 +78,9 @@ interface TreeParts {
 }
 
 export class DataPanel {
-  /** 数据集卡片的正文：数据集与字段一棵树，下面是新增数据集与新增字段两颗钮；slot 为 datasets。 */
+  /** 数据集面板的正文：数据集与字段一棵树，下面是新增数据集与新增字段两颗钮；slot 为 datasets。 */
   readonly datasets: HTMLElement
-  /** 报表参数卡片的正文：报表参数一棵树，下面是新增参数的钮；slot 为 parameters。 */
+  /** 报表参数面板的正文：报表参数一棵树，下面是新增参数的钮；slot 为 parameters。 */
   readonly parameters: HTMLElement
   readonly #host: DataPanelHost
   readonly #datasets: TreeParts
@@ -182,7 +182,7 @@ export class DataPanel {
     return { element, tree }
   }
 
-  /** 铺一棵树；树的名字取所在卡片的标题，写在 tree 部件上。 */
+  /** 铺一棵树；树的名字取所在面板的标题，写在 tree 部件上。 */
   #fill(parts: TreeParts, label: string, nodes: readonly DataNode[]): void {
     const doc = this.#host.ownerDocument
     parts.tree.setAttribute('aria-label', label)
