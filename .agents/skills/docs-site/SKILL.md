@@ -36,6 +36,7 @@ description: 修改 XiHan.ReportDesigner 文档站（docs/）的页面、示例�
 - 站内链接用相对路径；跨站链接用完整生产地址（如 https://ui.docs.xihanfun.com ）。站内死链会让构建失败。
 - 站点自己的导航、侧栏与示例组件放在 `docs/.vitepress/`，不复制或改写主题已提供的样式；主题缺的回 VitepressTheme 仓改。
 - 新页面要同时进侧栏与导航「指南」下拉的对应分组；新开一个目录还要加进主题配置 `llms.sections`（要单独成包的再加 `llms.bundles`）。
+- 整页预览 `preview.md`（`/preview`）写 `layout: false`，用 `<ReportDemo name="preview" page />` 让 `examples/demos/preview.ts` 里的设计器铺满窗口；导航「预览」与首页按钮都用 `target: _blank` 在新标签页打开它。
 - `docs/changelog.md` 只在定版本那一笔补一节，见 `xihan-report-changelog-collect`。
 
 ## LLMs 机读资产

@@ -7,7 +7,7 @@
 // 示例舞台：在浏览器里载入 examples/demos/<name>.ts 或 <name>.vue。.ts 示例导出 mount，挂到舞台上，卸载时调用它返回的清理函数；
 // .vue 示例是一个组件，直接渲染在舞台里。
 // 舞台里的看板查看器按网格的范围定行高：整块看板高过一屏时，换一份行高小一些的报表给它，各张卡片一屏看完；
-// 只在示例里换，示例报表本身不改。写了 fullscreen 的示例可以全屏，全屏时舞台里的设计器长到屏幕底。
+// 只在示例里换，示例报表本身不改。写了 fullscreen 的示例可以全屏，全屏时舞台里的设计器长到屏幕底；写了 page 的示例铺满窗口，用在整页预览。
 
 import type { ReportDocument } from '@xihan-report/core'
 import type { Component } from 'vue'
@@ -19,7 +19,7 @@ interface DemoModule {
   default?: Component
 }
 
-const props = defineProps<{ name: string, fullscreen?: boolean }>()
+const props = defineProps<{ name: string, fullscreen?: boolean, page?: boolean }>()
 
 /** 看板行高的下限（px）：再矮，卡片标题与指标都挤不下。 */
 const MIN_ROW_HEIGHT = 24
@@ -28,6 +28,7 @@ const demos = import.meta.glob<DemoModule>('../../examples/demos/*.{ts,vue}')
 const stage = ref<HTMLElement>()
 const component = shallowRef<Component>()
 const missing = ref(false)
+const loading = ref(true)
 let dispose: (() => void) | undefined
 let unmounted = false
 let resize: ResizeObserver | undefined
@@ -76,12 +77,16 @@ onMounted(async () => {
     return
   }
   const demo = await load()
+  loading.value = false
   if (unmounted)
     return
   if (demo.mount !== undefined && stage.value !== undefined)
     dispose = demo.mount(stage.value)
   else if (demo.default !== undefined)
     component.value = markRaw(demo.default)
+  // 整页预览里设计器自己排版，不替它定行高
+  if (props.page)
+    return
   // 查看器装上报表、画好网格以后舞台的大小会变；视口变高变矮时舞台的宽不变，另听窗口
   if (stage.value !== undefined && typeof ResizeObserver === 'function') {
     resize = new ResizeObserver(fitDashboards)
@@ -99,7 +104,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="report-demo">
+  <div class="report-demo" :class="{ 'report-demo--page': props.page }">
+    <p v-if="props.page && loading && !missing" class="report-demo__loading">
+      正在载入设计器…
+    </p>
     <p v-if="missing" class="report-demo__missing">
       找不到示例 {{ props.name }}
     </p>
