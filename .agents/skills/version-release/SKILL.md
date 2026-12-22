@@ -18,7 +18,7 @@ description: 为 XiHan.ReportDesigner 定版本、消费变更集、续 rc 预�
 1. 核对上一个 `v*` 标签以来的变更集与实际改动对得上（`xihan-report-changelog-collect`）。
 2. 在 `report/` 跑 `scripts/release/VersionUpgrade.bat`（或 `pwsh scripts/release/VersionUpgrade.ps1`），不替用户预选通道与级别。参数：`-Channel keep|alpha|beta|rc|release`、`-Level derived|major|minor|patch`（强制级别要同时给 `-Reason`，理由会进 CHANGELOG）、`-Yes` 跳过确认、`-DryRun` 只打印计划。rc 号怎么推、怎么续与转正见 [references/rc-numbering.md](references/rc-numbering.md)。
 3. 核对三包同版、各包 `CHANGELOG.md`、`pre.json` 与被消费的变更集；同一笔在 `docs/changelog.md` 补这一版的一节，日期写计划发布那天（导航上的版本号取 core 的版本，不用改）。
-4. 门禁全跑：`report/` 的 `pnpm lint`、`build`、`typecheck`、`test`、`gate:publish`、`smoke --pack`，`docs/` 的 `gate:gen`、`check:examples`、`lint`、`typecheck`、`build`，再 `git diff --check`。全过才提交 `build: v<版本>`。
+4. 先逐个跑这一版改到的包（`pnpm test <包>`、`pnpm test:browser designer`），通过后再跑门禁；发版前同样绝对禁止在本机跑全量单测，全部包的结果看这个提交的 CI。门禁是 `report/` 的 `pnpm lint`、`build`、`typecheck`、`gate:publish`、`smoke --pack`，`docs/` 的 `gate:gen`、`check:examples`、`lint`、`typecheck`、`build`，再 `git diff --check`。全过才提交 `build: v<版本>`。
 5. 推 dev，等 CI 全绿；把发布分支快进到 dev（预览版 `git fetch . dev:preview`，正式版 `git fetch . dev:main`，不是快进就停下查），推发布分支，等 CI 全绿。推上去的提交不再 amend 或 rebase。
 
 ## 发布

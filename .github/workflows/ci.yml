@@ -46,7 +46,7 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
       - name: Test
-        run: pnpm test
+        run: pnpm test --all
       - name: Cache Playwright browsers
         uses: actions/cache@v6
         with:
@@ -55,7 +55,7 @@ jobs:
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps chromium
       - name: 浏览器测试（真实 Chromium）
-        run: pnpm test:browser
+        run: pnpm test:browser --all
 
   docs:
     name: 文档站

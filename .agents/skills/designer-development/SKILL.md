@@ -52,7 +52,7 @@ description: 在 XiHan.ReportDesigner 里开发或修改报表定义结构、查
 ## 做法与门禁
 
 1. 先写会失败的用例，再实现：core 跑在 Node 里，runtime、designer 要 DOM 的用 jsdom；焦点、真实布局与拖放写进 `report/packages/designer/tests/browser/`，在真实 Chromium 里跑。
-2. 在 `report/` 跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`、`pnpm test:browser`。runtime 与 designer 经 `exports` 读上游 dist，改了上游先 `pnpm build` 再测下游。
+2. 本机跑测试必须分包，一次只跑一个包，跑完一个再跑下一个；绝对禁止全量单测（见 `AGENTS.md`「分包跑，禁止全量」）。在 `report/` 先逐个跑受影响的包（`pnpm test <包>`，焦点、布局与拖放再跑 `pnpm test:browser designer`），结果出来并通过后再跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`。runtime 与 designer 经 `exports` 读上游 dist，`pnpm test <包>` 会先构建它的上游包。
 3. 界面改动构建后，在文档站的预览页（`docs/` 下 `pnpm dev`，打开 `/preview`）里用真实浏览器看一遍；jsdom 证明不了布局与绘制。
 4. 改了 `exports`、产物或 peer 依赖时加跑 `pnpm gate:publish` 与 `pnpm smoke --pack`；给 UI 加了新的 peer 时，同步 `docs/package.json` 与文档站 `vite.resolve.dedupe` 的名单。
 5. 改了公开 API、属性、问题码或它们的注释，在 `docs/` 跑 `pnpm gen` 并随这一笔提交；使用者能感知的改动附变更集。

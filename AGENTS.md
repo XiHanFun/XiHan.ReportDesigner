@@ -50,6 +50,7 @@ Node.js 与 pnpm 的最低版本见 `report/package.json` 的 `engines`，其余
 ├─ docs/                          # 产品文档站（VitePress，独立的 pnpm 项目）
 └─ report/                           # pnpm monorepo 根
    ├─ .changeset/                 # changesets 配置与待发布的变更集
+   ├─ scripts/test.mjs            # 测试运行器：本机一次只跑一个包
    ├─ scripts/release/            # 发版脚本：VersionUpgrade、锁步与标签核对、产物契约、预发布版跟上 latest、冒烟（smoke/ 是冒烟用的宿主项目模板）
    └─ packages/
       ├─ core/                    # @xihan-report/core：模型层，纯 TS，不碰 DOM
@@ -67,8 +68,9 @@ Node.js 与 pnpm 的最低版本见 `report/package.json` 的 `engines`，其余
 | 开发预览 | 构建后在 `docs/` 跑 `pnpm dev`，打开 `/preview` |
 | 构建 | `pnpm build` |
 | 类型检查 | `pnpm typecheck` |
-| 单测 | `pnpm test` |
-| 浏览器测试（真实 Chromium，首次先 `pnpm exec playwright install chromium`） | `pnpm test:browser` |
+| 单测（一次一个包，没有全量入口） | `pnpm test <包>`，如 `pnpm test core`（`--list` 列出包；会先构建它的上游包） |
+| 单测里的某几份用例 | `pnpm --filter @xihan-report/<包> exec vitest run <用例名>` |
+| 浏览器测试（一次一个包；真实 Chromium，首次先 `pnpm exec playwright install chromium`） | `pnpm test:browser designer` |
 | Lint | `pnpm lint` |
 | 产物契约（publint + attw，先 build） | `pnpm gate:publish` |
 | 冒烟（在临时空项目里装包、类型检查与打包） | `pnpm smoke --pack`（要拿同级 XiHan.UI 的源码代替 npm 上的 UI 时加 `--ui ../../XiHan.UI/ui`） |
@@ -77,6 +79,19 @@ Node.js 与 pnpm 的最低版本见 `report/package.json` 的 `engines`，其余
 `pnpm build` 按依赖拓扑依次构建 core、runtime、designer。runtime 与 designer 经包的 `exports` 读取上游 dist，改了上游先重建再验证下游。
 
 界面改动在文档站的整页预览里看：先在 `report/` 构建（只改了一个包就只构建它，如 `pnpm --filter @xihan-report/designer build`），再在 `docs/` 跑 `pnpm dev`，打开 `/preview`。根仓 `.claude/launch.json` 登记为 `xihan-docs-report`，地址是 http://localhost:5187/preview。文档站经 `link:` 读各包的 dist，改了源码要重新构建才看得到。
+
+## 测试
+
+### 分包跑，禁止全量
+
+本机跑测试必须分包，一次只跑一个包，跑完一个再跑下一个；绝对禁止全量单测。几个包一起跑会同时起多组测试进程，把开发机占满。
+
+- 单测用 `pnpm test <包>`，浏览器测试用 `pnpm test:browser <包>`。不写包名或写几个包，脚本直接拒绝；不改脚本、不设 `GITHUB_ACTIONS` 去绕开它。
+- 不用别的写法凑出全量：不跑 `pnpm -r test`、不带用例名的 `pnpm -r exec vitest`，不写循环把所有包依次跑完，不同时开几个测试命令。
+- 只跑改动影响到的包：先跑被改处的那几份用例，再跑所在的包；改了上游包的公开面，再逐个跑受影响的下游包。没跑的包如实写明。
+- 先测试，后门禁：等受影响包的测试跑完、结果出来并通过，再跑 Lint、构建、类型检查与其余门禁；测试运行时不同时跑它们，测试红了先修。
+- worker 数用脚本的缺省值，不往上调；中途停掉测试后，确认它起的子进程也退出了。
+- 全部包都过一遍只由 CI 做。
 
 ## 文档站（`docs/`）
 
@@ -139,7 +154,7 @@ Node.js 与 pnpm 的最低版本见 `report/package.json` 的 `engines`，其余
 - 发一个版本的步骤：
   1. 在 `report/` 跑 VersionUpgrade，选发布通道与升级级别；看一遍三个包的 `package.json`、`CHANGELOG.md` 与 `.changeset/` 的改动。
   2. 在 `docs/changelog.md` 补这一版的一节，日期写计划发布的那天；发布推迟了另起一笔改日期。
-  3. `report/` 跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`、`pnpm test:browser`、`pnpm gate:publish`、`pnpm smoke --pack`，`docs/` 跑文档站门禁，再跑 `git diff --check`；全过再提交 `build: v<版本>`。
+  3. `report/` 先逐个跑这一版改到的包（`pnpm test <包>`、`pnpm test:browser designer`），通过后再跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm gate:publish`、`pnpm smoke --pack`，`docs/` 跑文档站门禁，再跑 `git diff --check`；全过再提交 `build: v<版本>`。
   4. 推 dev，等 dev 上的 CI 全绿。
   5. 发布分支从 dev 快进（预览版 `git fetch . dev:preview`，正式版 `git fetch . dev:main`，不是快进就停下查），推发布分支，等上面的 CI 全绿。
   6. 在版本提交上打 `v<版本>` 标签并推送，Release 发包、建 GitHub Release、冒烟、部署文档站；发完用 `npm view @xihan-report/designer dist-tags` 核对（正式版发出前 `rc` 与 `latest` 都指这一版）。
@@ -159,11 +174,12 @@ Node.js 与 pnpm 的最低版本见 `report/package.json` 的 `engines`，其余
 - 保留用户已有和无关改动；不要 reset、checkout 或清理它们。
 - 使用 Conventional Commits：`<type>(<scope>): <中文说明>`，scope 取 `core`、`runtime`、`designer`、`docs`、`repo`。
 - 提交信息只写一行标题，不写正文。说明一句话讲这次改动的结果，不超过 40 个字（汉字、字母、数字、标点各算一个，末尾的 `（ADR-NNNN）` 不计）；不再用「：」「；」往下展开，不罗列文件、成员、取值与改前改后，不写测试数量与门禁结果，这些细节写进 变更集、更新日志或 PR 描述。细则见 `commit-msg` 技能。
-- 一项完整功能一个提交；改 `report/` 的提交前跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`、`pnpm test:browser`，改 `docs/` 的在 `docs/` 跑 `pnpm gate:gen`、`pnpm check:examples`、`pnpm lint`、`pnpm typecheck`、`pnpm build`，都要过 `git diff --check`。
+- 一项完整功能一个提交；改 `report/` 的提交前先逐个跑受影响的包（`pnpm test <包>`，焦点、布局与拖放再跑 `pnpm test:browser designer`），结果出来并通过后再跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`，改 `docs/` 的在 `docs/` 跑 `pnpm gate:gen`、`pnpm check:examples`、`pnpm lint`、`pnpm typecheck`、`pnpm build`，都要过 `git diff --check`。
 - 不推送、不发布、不创建远程 PR，除非用户明确要求。
 
 ## 禁止事项
 
+- 不在本机跑全量测试，也不绕开测试脚本的分包限制。
 - 不凭记忆猜 `@xihan-ui` 的 API、部件、事件或令牌，先查 XiHan.UI 源码或文档。
 - 不复制其他项目的源码；参考他人设计只学思路。
 - 不添加静默兜底和推测性兼容。

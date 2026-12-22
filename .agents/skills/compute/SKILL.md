@@ -37,4 +37,4 @@ description: 修改或排查 XiHan.ReportDesigner 的数据集、报表参数、
 
 ## 门禁
 
-`report/` 跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`；动了示例报表或参考页的，`docs/` 再跑 `pnpm check:examples`、`pnpm gate:gen` 与文档站其余门禁。最后跑 `git diff --check`。
+`report/` 先跑 `pnpm test core`，受影响的下游包再逐个跑，通过后跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`；绝对禁止全量单测（见 `AGENTS.md`「分包跑，禁止全量」）；动了示例报表或参考页的，`docs/` 再跑 `pnpm check:examples`、`pnpm gate:gen` 与文档站其余门禁。最后跑 `git diff --check`。
