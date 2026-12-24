@@ -4,7 +4,7 @@
 
 ## 仓库概览
 
-XiHan.ReportDesigner 是框架无关的报表设计器，以原生 Web Components 交付，任何前端项目都能使用。本仓库是开源版（MIT），必须能独立安装、构建和使用，不接收依赖私有包的代码。
+XiHan.ReportDesigner 是框架无关的可视化报表设计器，以原生 Web Components 交付，任何前端项目都能使用。本仓库是开源版（MIT），必须能独立安装、构建和使用，不接收依赖私有包的代码。
 
 ### 技术栈
 

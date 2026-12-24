@@ -5,7 +5,7 @@ titleTemplate: 框架无关的报表设计、查看与看板
 
 hero:
   name: 曦寒报表设计器
-  text: 框架无关的报表设计器
+  text: 框架无关的可视化<br>报表设计器
   tagline: 原生 Web Components · 报表定义即 JSON · 明细、分组、交叉表与看板 · 联动下钻 · 导出 Excel
   image:
     src: /images/logo.png
