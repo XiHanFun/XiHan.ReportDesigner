@@ -10,6 +10,8 @@ import { extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineXiHanConfig } from '@xihanfun/vitepress-theme/config'
 
+// 站点地址，与 package.json 的 homepage 一致；sitemap.xml 与 llms.txt 里的链接都以它开头
+const site = 'https://report.docs.xihanfun.com'
 const title = '曦寒报表设计器文档'
 const description = '框架无关的可视化报表设计器，基于 Web Components，Vue、React、Angular、原生 HTML 都能直接用'
 const keywords = '曦寒,曦寒懿,报表设计器,报表查看器,数据看板,交叉表,透视表,Web Components,XiHanFun,XiHan.ReportDesigner'
@@ -125,6 +127,7 @@ const nav: DefaultTheme.NavItem[] = [
       {
         text: '官方生态',
         items: [
+          { text: '社区官网', link: 'https://www.xihanfun.com' },
           { text: '开发框架', link: 'https://framework.docs.xihanfun.com' },
           { text: '视图组件', link: 'https://ui.docs.xihanfun.com' },
           { text: '基础应用', link: 'https://basicapp.docs.xihanfun.com' },
@@ -194,6 +197,8 @@ export default defineXiHanConfig({
   description,
   keywords,
   repo: 'XiHan.ReportDesigner',
+  // 构建时产出 sitemap.xml，public/robots.txt 指向它
+  sitemap: { hostname: site },
   banner: {
     id: '2026-11-designers-release',
     text: '生态产品多个设计器现已发布正式版',
@@ -204,7 +209,7 @@ export default defineXiHanConfig({
     title: '曦寒报表设计器',
     summary:
       '框架无关的可视化报表设计器与查看器：以原生 Web Components 交付，报表定义是纯 JSON，按数据集与参数取数后在浏览器里算出明细表、分组报表、交叉表与看板；看板的卡片可以联动、表格可以下钻，结果可以导出 Excel；设计器可视化编辑报表，按实例传入的扩展登记新的卡片与视图种类、渲染、叠加层、导出器、取数中间件、属性编辑器、命令与面板。',
-    site: 'https://report.docs.xihanfun.com',
+    site,
     sections: [
       { dir: '.', label: '开始' },
       { dir: 'ai', label: 'AI 辅助开发' },
@@ -233,6 +238,8 @@ export default defineXiHanConfig({
     },
   },
   themeConfig: {
+    // 左上角显示的项目名；浏览器标签与搜索结果用上面的 title
+    siteTitle: 'XiHan.ReportDesigner',
     nav,
     sidebar,
   },
