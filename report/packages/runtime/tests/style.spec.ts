@@ -31,7 +31,7 @@ beforeAll(() => {
 
 describe('style.css：查看器不按内容撑宽宿主', () => {
   it('查看器作为 flex / grid 子项时可以收窄', () => {
-    expect(rule('xh-report-viewer').getPropertyValue('min-inline-size')).toBe('0')
+    expect(rule('xh-report-viewer').getPropertyValue('min-inline-size')).toBe('0px')
   })
 
   it('主体的宽度只取容器给的宽度，比容器宽的内容在表格自己的滚动区里滚动', () => {

@@ -6,20 +6,20 @@
 // 定义计算过程中抛出的错误：错误码与参数，不带文案。
 
 /** 计算错误码。 */
-export type ComputeErrorCode
-  = | 'aggregated-input-unsupported'
-    | 'formula-compile-failed'
-    | 'formula-cycle'
-    | 'formula-engine-missing'
-    | 'formula-evaluation-failed'
-    | 'invalid-date-value'
-    | 'invalid-filter-operand'
-    | 'invalid-time-zone'
-    | 'missing-data'
-    | 'unknown-card'
-    | 'unknown-dimension'
-    | 'unknown-kind'
-    | 'unknown-sort-key'
+export type ComputeErrorCode =
+  | 'aggregated-input-unsupported'
+  | 'formula-compile-failed'
+  | 'formula-cycle'
+  | 'formula-engine-missing'
+  | 'formula-evaluation-failed'
+  | 'invalid-date-value'
+  | 'invalid-filter-operand'
+  | 'invalid-time-zone'
+  | 'missing-data'
+  | 'unknown-card'
+  | 'unknown-dimension'
+  | 'unknown-kind'
+  | 'unknown-sort-key'
 
 /** 计算错误：message 即错误码，定位与取值放在 params 里。 */
 export class ReportComputeError extends Error {

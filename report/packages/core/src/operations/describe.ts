@@ -14,20 +14,20 @@ import { listPath } from './apply'
 export type ReportStepAction = 'add' | 'remove' | 'move' | 'update' | 'rename' | 'layout' | 'replace'
 
 /** 一步改的对象种类，与设计器文案 objectKinds 的键同一组。 */
-export type ReportStepKind
-  = | 'document'
-    | 'dashboard'
-    | 'card'
-    | 'view'
-    | 'dataset'
-    | 'field'
-    | 'parameter'
-    | 'link'
-    | 'dimension'
-    | 'measure'
-    | 'column'
-    | 'group'
-    | 'series'
+export type ReportStepKind =
+  | 'document'
+  | 'dashboard'
+  | 'card'
+  | 'view'
+  | 'dataset'
+  | 'field'
+  | 'parameter'
+  | 'link'
+  | 'dimension'
+  | 'measure'
+  | 'column'
+  | 'group'
+  | 'series'
 
 /** 一步的说明素材。 */
 export interface ReportStep {

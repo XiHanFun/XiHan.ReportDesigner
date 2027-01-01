@@ -21,10 +21,10 @@ import { renderMetric } from './metric'
 import { renderDetailTable } from './table'
 
 /** 一张卡片的状态：计算结果是 core 的 CardResult，值的形状由卡片种类定。 */
-export type CardState
-  = | { readonly status: 'loading' }
-    | { readonly status: 'error' }
-    | { readonly status: 'ready', readonly result: CardResult }
+export type CardState =
+  | { readonly status: 'loading' }
+  | { readonly status: 'error' }
+  | { readonly status: 'ready', readonly result: CardResult }
 
 /** 看板的骨架：网格与各卡片的外壳（指标卡片的标题由指标的标签承担，外壳不写标题），返回卡片 id 到内容区的对照。 */
 export function renderDashboardFrame(container: HTMLElement, dashboard: DashboardView): Map<string, { readonly card: HTMLElement, readonly body: HTMLElement }> {
@@ -254,9 +254,9 @@ export function renderCard(body: HTMLElement, state: CardState, ctx: RenderConte
 }
 
 /** 叠加层场景里一张卡片的状态。 */
-export type SceneCardState
-  = | { readonly status: 'loading' | 'error' | 'placeholder' }
-    | { readonly status: 'ready', readonly result: CardResult }
+export type SceneCardState =
+  | { readonly status: 'loading' | 'error' | 'placeholder' }
+  | { readonly status: 'ready', readonly result: CardResult }
 
 /**
  * 量出叠加层的场景：各卡片的网格位置收进列数，外壳的像素矩形取相对看板的 offset（不受画布缩放影响）。

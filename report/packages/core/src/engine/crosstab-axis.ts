@@ -10,11 +10,11 @@ import type { CrosstabHeader, CrosstabResult } from './crosstab'
 import { valueKey } from '@xihan-ui/viz'
 
 /** 表头上的一个标签；id 相同的相邻标签合成一格。 */
-export type CrosstabLabel
-  = | { readonly kind: 'member', readonly id: string, readonly dimension: Dimension, readonly value: unknown }
-    | { readonly kind: 'subtotal', readonly id: string }
-    | { readonly kind: 'total', readonly id: string }
-    | { readonly kind: 'measure', readonly id: string, readonly measure: Measure }
+export type CrosstabLabel =
+  | { readonly kind: 'member', readonly id: string, readonly dimension: Dimension, readonly value: unknown }
+  | { readonly kind: 'subtotal', readonly id: string }
+  | { readonly kind: 'total', readonly id: string }
+  | { readonly kind: 'measure', readonly id: string, readonly measure: Measure }
 
 /** 轴上的一个叶子：交叉表的一行或一列。 */
 export interface CrosstabLeaf {

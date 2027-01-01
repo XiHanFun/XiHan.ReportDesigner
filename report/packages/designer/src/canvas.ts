@@ -41,11 +41,11 @@ type BodyView = Exclude<ReportBody, DashboardView>
 type Source = { readonly card: DashboardCard, readonly view?: undefined } | { readonly card?: undefined, readonly view: BodyView }
 
 /** 一张卡片（或报表主体的视图）的内容状态；unknown 是种类没有登记。 */
-type ContentState
-  = | CardState
-    | { readonly status: 'placeholder' }
-    | { readonly status: 'unknown' }
-    | { readonly status: 'view', readonly view: ViewResult | ExtensionViewResult }
+type ContentState =
+  | CardState
+  | { readonly status: 'placeholder' }
+  | { readonly status: 'unknown' }
+  | { readonly status: 'view', readonly view: ViewResult | ExtensionViewResult }
 
 interface ContentEntry {
   key: string

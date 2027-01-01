@@ -234,35 +234,35 @@ export interface UpdateItemOperation extends ItemOwner {
 }
 
 /** 编辑操作。 */
-export type ReportOperation
-  = | UpdateDocumentOperation
-    | ReplaceDocumentOperation
-    | SetBodyOperation
-    | AddDatasetOperation
-    | RemoveDatasetOperation
-    | MoveDatasetOperation
-    | UpdateDatasetOperation
-    | AddFieldOperation
-    | RemoveFieldOperation
-    | MoveFieldOperation
-    | UpdateFieldOperation
-    | AddParameterOperation
-    | RemoveParameterOperation
-    | MoveParameterOperation
-    | UpdateParameterOperation
-    | UpdateDashboardOperation
-    | AddCardOperation
-    | RemoveCardOperation
-    | UpdateCardOperation
-    | LayoutCardsOperation
-    | AddLinkOperation
-    | RemoveLinkOperation
-    | UpdateLinkOperation
-    | UpdateViewOperation
-    | AddItemOperation
-    | RemoveItemOperation
-    | MoveItemOperation
-    | UpdateItemOperation
+export type ReportOperation =
+  | UpdateDocumentOperation
+  | ReplaceDocumentOperation
+  | SetBodyOperation
+  | AddDatasetOperation
+  | RemoveDatasetOperation
+  | MoveDatasetOperation
+  | UpdateDatasetOperation
+  | AddFieldOperation
+  | RemoveFieldOperation
+  | MoveFieldOperation
+  | UpdateFieldOperation
+  | AddParameterOperation
+  | RemoveParameterOperation
+  | MoveParameterOperation
+  | UpdateParameterOperation
+  | UpdateDashboardOperation
+  | AddCardOperation
+  | RemoveCardOperation
+  | UpdateCardOperation
+  | LayoutCardsOperation
+  | AddLinkOperation
+  | RemoveLinkOperation
+  | UpdateLinkOperation
+  | UpdateViewOperation
+  | AddItemOperation
+  | RemoveItemOperation
+  | MoveItemOperation
+  | UpdateItemOperation
 
 /** 编辑操作的种类。 */
 export type ReportOperationType = ReportOperation['type']

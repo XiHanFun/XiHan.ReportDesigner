@@ -1903,8 +1903,8 @@ describe('<xh-report-designer>：缩放', () => {
     const scroller = designer.querySelector<HTMLElement>('[data-part="scroller"]')!
     let left = 0
     let top = 0
-    Object.defineProperty(scroller, 'scrollLeft', { configurable: true, get: () => left, set: (value: number) => (left = value) })
-    Object.defineProperty(scroller, 'scrollTop', { configurable: true, get: () => top, set: (value: number) => (top = value) })
+    Object.defineProperty(scroller, 'scrollLeft', { configurable: true, get: () => left, set: (value: number) => { left = value } })
+    Object.defineProperty(scroller, 'scrollTop', { configurable: true, get: () => top, set: (value: number) => { top = value } })
     const pointer = (target: EventTarget, type: string, x: number, y: number): void => {
       target.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, button: 0, pointerId: 1, isPrimary: true, pointerType: 'mouse', clientX: x, clientY: y }))
     }

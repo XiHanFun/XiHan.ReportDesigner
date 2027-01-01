@@ -123,12 +123,12 @@ export interface CartesianAxisSpec {
 }
 
 /** 注释；axis 的 x 是自变量轴，y 是数值轴。series 写系列 id。 */
-export type CartesianAnnotationSpec
-  = | { readonly kind: 'line', readonly axis: 'x' | 'y', readonly value: number | string, readonly label?: string }
-    | { readonly kind: 'band', readonly axis: 'x' | 'y', readonly from: number | string, readonly to: number | string, readonly label?: string }
-    | { readonly kind: 'point', readonly series: string, readonly at: 'max' | 'min' | 'last' | { readonly x: number | string }, readonly label?: string }
-    | { readonly kind: 'average', readonly series: string, readonly label?: string }
-    | { readonly kind: 'trend', readonly series: string, readonly method: 'linear' | 'moving-average', readonly window?: number, readonly label?: string }
+export type CartesianAnnotationSpec =
+  | { readonly kind: 'line', readonly axis: 'x' | 'y', readonly value: number | string, readonly label?: string }
+  | { readonly kind: 'band', readonly axis: 'x' | 'y', readonly from: number | string, readonly to: number | string, readonly label?: string }
+  | { readonly kind: 'point', readonly series: string, readonly at: 'max' | 'min' | 'last' | { readonly x: number | string }, readonly label?: string }
+  | { readonly kind: 'average', readonly series: string, readonly label?: string }
+  | { readonly kind: 'trend', readonly series: string, readonly method: 'linear' | 'moving-average', readonly window?: number, readonly label?: string }
 
 /** 笛卡尔图：柱、折线、面积、散点。 */
 export interface CartesianChartSpec {
@@ -285,14 +285,14 @@ export interface HierarchyChartSpec {
 }
 
 /** 图表配置，按 type 分。 */
-export type ChartSpec
-  = | CartesianChartSpec
-    | PieChartSpec
-    | FunnelChartSpec
-    | RadarChartSpec
-    | SankeyChartSpec
-    | HeatmapChartSpec
-    | HierarchyChartSpec
+export type ChartSpec =
+  | CartesianChartSpec
+  | PieChartSpec
+  | FunnelChartSpec
+  | RadarChartSpec
+  | SankeyChartSpec
+  | HeatmapChartSpec
+  | HierarchyChartSpec
 
 /** 全部图表类型。 */
 export const CHART_TYPES: readonly ChartSpec['type'][] = ['cartesian', 'pie', 'funnel', 'radar', 'sankey', 'heatmap', 'hierarchy']

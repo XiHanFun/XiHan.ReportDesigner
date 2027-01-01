@@ -45,10 +45,10 @@ export interface ReportItemRef {
 }
 
 /** 数据面板里选中的对象：数据集、数据集的字段或报表参数。 */
-export type ReportDataRef
-  = | { readonly kind: 'dataset', readonly dataset: string }
-    | { readonly kind: 'field', readonly dataset: string, readonly name: string }
-    | { readonly kind: 'parameter', readonly name: string }
+export type ReportDataRef =
+  | { readonly kind: 'dataset', readonly dataset: string }
+  | { readonly kind: 'field', readonly dataset: string, readonly name: string }
+  | { readonly kind: 'parameter', readonly name: string }
 
 /**
  * 选择：看板上的卡片，以及可选的一个列表项或一条以选中卡片为源的联动；或者数据面板里的一个对象，这时不选卡片、
@@ -77,9 +77,9 @@ export interface ReportClipboard {
 }
 
 /** 编辑模型的变化：文档变化带上历史变化的种类与实际应用的操作；选择变化带上新的选择。 */
-export type ReportEditorChange
-  = | { readonly kind: 'document', readonly cause: HistoryChangeKind, readonly document: ReportDocument, readonly operations: readonly ReportOperation[] }
-    | { readonly kind: 'selection', readonly selection: ReportSelection }
+export type ReportEditorChange =
+  | { readonly kind: 'document', readonly cause: HistoryChangeKind, readonly document: ReportDocument, readonly operations: readonly ReportOperation[] }
+  | { readonly kind: 'selection', readonly selection: ReportSelection }
 
 export interface ReportEditorOptions {
   readonly document: ReportDocument
@@ -118,9 +118,9 @@ export interface ReportAddExtensionCardInit extends Partial<DataBinding> {
 type BuiltinNewCard = Exclude<NewCard, NewExtensionCard>
 
 /** 新增卡片的参数：id 缺省时按卡片种类分配，layout 只写大小时放到第一个空位。 */
-export type ReportAddCardInit
-  = | (BuiltinNewCard extends infer C ? C extends BuiltinNewCard ? Omit<C, 'id'> & { readonly id?: string } : never : never)
-    | ReportAddExtensionCardInit
+export type ReportAddCardInit =
+  | (BuiltinNewCard extends infer C ? C extends BuiltinNewCard ? Omit<C, 'id'> & { readonly id?: string } : never : never)
+  | ReportAddExtensionCardInit
 
 export interface ReportEditor {
   readonly document: ReportDocument

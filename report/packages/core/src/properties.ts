@@ -75,16 +75,16 @@ import {
  * - parameterValue：报表参数的取值，按参数的 type 与 multiple；
  * - card：看板上的卡片 id；cardDimension：联动源卡片上能发出取值的维度。
  */
-export type ReportPropertyControl
-  = | PropertyControl
-    | { readonly kind: 'dataset' }
-    | { readonly kind: 'field', readonly types?: readonly FieldType[] }
-    | { readonly kind: 'dimension' }
-    | { readonly kind: 'measure' }
-    | { readonly kind: 'queryKey' }
-    | { readonly kind: 'parameterValue' }
-    | { readonly kind: 'card' }
-    | { readonly kind: 'cardDimension' }
+export type ReportPropertyControl =
+  | PropertyControl
+  | { readonly kind: 'dataset' }
+  | { readonly kind: 'field', readonly types?: readonly FieldType[] }
+  | { readonly kind: 'dimension' }
+  | { readonly kind: 'measure' }
+  | { readonly kind: 'queryKey' }
+  | { readonly kind: 'parameterValue' }
+  | { readonly kind: 'card' }
+  | { readonly kind: 'cardDimension' }
 
 /** 报表的属性描述。 */
 export type ReportPropertyDescriptor = PropertyDescriptor<ReportPropertyControl>

@@ -18,10 +18,10 @@ import { runQuery } from './query'
 import { buildGroupReport, buildTable } from './table'
 
 /** 一个数据视图的计算结果。 */
-export type ViewResult
-  = | { readonly type: 'table', readonly view: TableView, readonly dataset: DatasetSchema, readonly result: TableResult }
-    | { readonly type: 'group', readonly view: GroupView, readonly dataset: DatasetSchema, readonly result: GroupReportResult }
-    | { readonly type: 'crosstab', readonly view: CrosstabView, readonly dataset: DatasetSchema, readonly result: CrosstabResult }
+export type ViewResult =
+  | { readonly type: 'table', readonly view: TableView, readonly dataset: DatasetSchema, readonly result: TableResult }
+  | { readonly type: 'group', readonly view: GroupView, readonly dataset: DatasetSchema, readonly result: GroupReportResult }
+  | { readonly type: 'crosstab', readonly view: CrosstabView, readonly dataset: DatasetSchema, readonly result: CrosstabResult }
 
 /** 按视图类型计算明细表、分组报表或交叉表。 */
 export function computeView(view: DataView, dataset: DatasetSchema, data: DatasetData, options: ComputeOptions = {}): ViewResult {

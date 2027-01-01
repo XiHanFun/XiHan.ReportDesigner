@@ -18,11 +18,11 @@ import { REPORT_CARD_TYPE_ICONS } from './card-icons'
 import { bodyOwner, cardOwner, ownerLists } from './wells'
 
 /** 大纲里一行指的是什么。 */
-type OutlineRef
-  = | { readonly kind: 'body' }
-    | { readonly kind: 'card', readonly card: string }
-    | { readonly kind: 'list', readonly card: string | undefined, readonly list: ItemList }
-    | { readonly kind: 'item', readonly card: string | undefined, readonly list: ItemList, readonly id: string }
+type OutlineRef =
+  | { readonly kind: 'body' }
+  | { readonly kind: 'card', readonly card: string }
+  | { readonly kind: 'list', readonly card: string | undefined, readonly list: ItemList }
+  | { readonly kind: 'item', readonly card: string | undefined, readonly list: ItemList, readonly id: string }
 
 const BODY_ID = JSON.stringify(['body'])
 

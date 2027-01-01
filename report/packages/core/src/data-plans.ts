@@ -29,9 +29,9 @@ export interface DataRemoval {
 }
 
 /** 取数的对象：报表主体或带视图的卡片的视图，或带查询的卡片与扩展视图（card 缺省时是报表主体）。不取数的卡片不在其列。 */
-type Owner
-  = | { readonly card?: string, readonly dataset: string, readonly view: DataView }
-    | { readonly card?: string, readonly dataset: string, readonly query: ReportQuery, readonly source: QueryBinding }
+type Owner =
+  | { readonly card?: string, readonly dataset: string, readonly view: DataView }
+  | { readonly card?: string, readonly dataset: string, readonly query: ReportQuery, readonly source: QueryBinding }
 
 function owners(document: ReportDocument): Owner[] {
   const body = document.body

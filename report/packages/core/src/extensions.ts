@@ -96,20 +96,20 @@ export interface ReportRuleContext {
  * 属性追加到哪一类对象上：document 之外的键同属性面板的分区——dashboard、card:<种类>、chart:<图表类型>、series、metric、
  * view:<视图类型>、column、group-level、dimension、measure、field、parameter、link。
  */
-export type ReportPropertyTarget
-  = | 'dashboard'
-    | `card:${string}`
-    | `chart:${string}`
-    | 'series'
-    | 'metric'
-    | `view:${string}`
-    | 'column'
-    | 'group-level'
-    | 'dimension'
-    | 'measure'
-    | 'field'
-    | 'parameter'
-    | 'link'
+export type ReportPropertyTarget =
+  | 'dashboard'
+  | `card:${string}`
+  | `chart:${string}`
+  | 'series'
+  | 'metric'
+  | `view:${string}`
+  | 'column'
+  | 'group-level'
+  | 'dimension'
+  | 'measure'
+  | 'field'
+  | 'parameter'
+  | 'link'
 
 /** 报表 core 层的扩展。 */
 export interface ReportCoreExtension extends DesignerExtensionCore<ReportDocument, ReportRuleContext> {

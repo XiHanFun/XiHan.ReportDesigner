@@ -54,7 +54,7 @@ describe('planRemoveItem', () => {
   it('删度量：引用它的系列连同指向该系列的标注一起删', () => {
     const document = apply(planRemoveItem(dashboardDocument, { card: 'trend' }, 'measures', 'unit'))
     expect((readPath(document, [...card('trend'), 'chart', 'series']) as { id: string }[]).map(item => item.id)).toEqual(['bars'])
-    expect((readPath(document, [...card('trend'), 'chart', 'annotations']) as unknown[])).toHaveLength(2)
+    expect(readPath(document, [...card('trend'), 'chart', 'annotations']) as unknown[]).toHaveLength(2)
     expect(validateDocument(document)).toEqual([])
   })
 

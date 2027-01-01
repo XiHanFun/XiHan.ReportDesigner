@@ -15,18 +15,18 @@ import type { ReportOperation } from './types'
  * - 其余同 designer-kit 的路径编辑操作：invalid-operation、invalid-path、path-not-found、invalid-value、
  *   not-an-array、index-out-of-range。
  */
-export type ReportOperationErrorCode
-  = | 'not-found'
-    | 'not-dashboard'
-    | 'invalid-target'
-    | 'protected-path'
-    | 'duplicate-key'
-    | 'invalid-operation'
-    | 'invalid-path'
-    | 'path-not-found'
-    | 'invalid-value'
-    | 'not-an-array'
-    | 'index-out-of-range'
+export type ReportOperationErrorCode =
+  | 'not-found'
+  | 'not-dashboard'
+  | 'invalid-target'
+  | 'protected-path'
+  | 'duplicate-key'
+  | 'invalid-operation'
+  | 'invalid-path'
+  | 'path-not-found'
+  | 'invalid-value'
+  | 'not-an-array'
+  | 'index-out-of-range'
 
 /** 操作无法应用时抛出的错误：message 即错误码，输入文档保持不变。 */
 export class ReportOperationError extends Error {

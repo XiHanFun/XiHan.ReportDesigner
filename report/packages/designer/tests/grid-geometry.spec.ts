@@ -21,7 +21,10 @@ describe('看板网格的几何', () => {
     grid.style.cssText = 'padding: 4px; column-gap: 12px; row-gap: 8px'
     box(origin, 100, 50, 1000, 800)
     box(grid, 116, 66, 1188 + 8, 400)
+    // 不在文档里的元素取不到计算样式
+    document.body.append(grid)
     expect(measureGrid(grid, origin, 12, 40)).toEqual({ x: 20, y: 20, column: 100, row: 48, columnGap: 12, rowGap: 8 })
+    grid.remove()
   })
 
   it('网格还没有宽度时量不出来', () => {
