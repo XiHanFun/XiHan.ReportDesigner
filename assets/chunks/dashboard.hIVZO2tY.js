@@ -1,0 +1,1 @@
+import{i,kr as r}from"./sales.bP4Hp3Eu.js";import{n,t}from"./dashboard.CVQ_uW4N.js";/* empty css             */import"./theme.CEObJBQh.js";i();function e(i){let e=document.createElement(`xh-report-viewer`);return e.expressionEngine=r(),e.dataProvider=async()=>({kind:`rows`,rows:t}),e.schema=n,i.append(e),()=>i.replaceChildren()}export{e as mount};
